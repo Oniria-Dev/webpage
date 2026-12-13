@@ -109,7 +109,7 @@
     "Products": {
         "Metadata": {
             "title": "Productos",
-            "description": "Argos Suite y Oniric: los productos que Oniria diseña y opera."
+            "description": "Argos Suite, Oniric y No AIO: los productos que Oniria diseña, lanza y opera."
         },
         "label": "Productos",
         "title": "<em>Ideas propias,</em> sistemas en marcha.",
@@ -162,7 +162,21 @@
                     "guarderia": "Guardería",
                     "veterinaria": "Veterinaria",
                     "finanzas": "Finanzas"
-                }
+                },
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "tipos de negocio en un solo sistema: guardería, peluquería y veterinaria"
+                    },
+                    {
+                        "value": "1",
+                        "label": "ficha de cliente y mascota, compartida por todas las áreas"
+                    },
+                    {
+                        "value": "Web",
+                        "label": "funciona en el navegador, sin instalar nada"
+                    }
+                ]
             },
             "oniric": {
                 "name": "Oniric",
@@ -202,9 +216,83 @@
                     "inicio": "Inicio",
                     "director": "Director creativo",
                     "calendario": "Calendario comercial"
-                }
+                },
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "pasos de la foto de tu producto al anuncio terminado"
+                    },
+                    {
+                        "value": "ES",
+                        "label": "hecho en español, para negocios de Latinoamérica"
+                    },
+                    {
+                        "value": "Prepago",
+                        "label": "paquetes de créditos: pagas solo por lo que generas"
+                    }
+                ]
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "category": "Extensión de Chrome de código abierto",
+                "tagline": "Google, sin el resumen de IA.",
+                "description": "No AIO quita la Visión general creada por IA de Google y, si quieres, también la pestaña Modo IA. Google no tiene una opción para desactivarla, así que No AIO es ese interruptor. No recolecta datos, es código abierto con licencia MIT y no está afiliada a Google.",
+                "forWhom": "Estudiantes, investigadores y cualquiera que quiera leer las fuentes antes que un resumen de ellas.",
+                "solves": "Google pone un resumen de IA sobre los resultados y no deja apagarlo. No AIO lo esconde mientras carga, así que lo primero que lees es una fuente real.",
+                "features": [
+                    {
+                        "title": "Modo Ocultar",
+                        "description": "El modo por defecto. Mantienes la página completa de resultados, con imágenes, videos y Más preguntas, y solo se va el bloque de IA."
+                    },
+                    {
+                        "title": "Modo Web",
+                        "description": "Cada búsqueda se abre en el filtro Web de Google, así que el resumen de IA ni se genera."
+                    },
+                    {
+                        "title": "Pestaña Modo IA",
+                        "description": "Un interruptor oculta también la pestaña Modo IA."
+                    },
+                    {
+                        "title": "Donde esté Google",
+                        "description": "Funciona en los 187 dominios oficiales de Google y reconoce el título del resumen de IA en 10 idiomas."
+                    },
+                    {
+                        "title": "Cero datos",
+                        "description": "Sin analíticas, sin anuncios, sin peticiones de red y sin código remoto."
+                    },
+                    {
+                        "title": "Código abierto",
+                        "description": "Licencia MIT en GitHub. Los idiomas nuevos y las correcciones vienen de quienes la usan."
+                    }
+                ],
+                "shots": {
+                    "antes-despues": "Antes y después",
+                    "fuentes": "Primero las fuentes",
+                    "modos": "Dos modos",
+                    "abierto": "Código abierto"
+                },
+                "highlights": [
+                    {
+                        "value": "187",
+                        "label": "dominios oficiales de Google cubiertos"
+                    },
+                    {
+                        "value": "10",
+                        "label": "idiomas en los que reconoce el resumen de IA"
+                    },
+                    {
+                        "value": "0",
+                        "label": "datos recolectados: sin rastreo ni código remoto"
+                    }
+                ]
             }
-        }
+        },
+        "links": {
+            "site": "Visitar {name}",
+            "store": "Agregar a Chrome",
+            "github": "Código en GitHub"
+        },
+        "openSource": "Código abierto"
     },
     "About": {
         "Metadata": {
@@ -317,7 +405,9 @@
             "title": "Título",
             "photo": "Foto",
             "example": "Ejemplo",
-            "site": "Sitio"
+            "site": "Sitio",
+            "store": "Tienda",
+            "github": "GitHub"
         },
         "photo": "Crucita, Ecuador. 2026"
     },
@@ -387,6 +477,12 @@
                 "kind": "SaaS para negocios de mascotas",
                 "description": "Guardería, peluquería y veterinaria en un solo sistema, con las finanzas de cada área.",
                 "stack": "Producto de Oniria"
+            },
+            "oniric": {
+                "name": "Oniric",
+                "kind": "Plataforma de publicidad con IA",
+                "description": "Anuncios en video e imagen hechos con IA para negocios de Latinoamérica, con una guía paso a paso en español.",
+                "stack": "Next.js · Supabase · Drizzle"
             },
             "no-aio": {
                 "name": "No AIO",

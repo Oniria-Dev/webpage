@@ -3,7 +3,8 @@
 // A work's href is a path on this site or a full URL to its public repo or page.
 export const works = {
   "argos-suite": { href: "/products/argos-suite", year: 2026 },
-  "no-aio": { href: "https://github.com/pablojarring/no-aio", year: 2026 },
+  oniric: { href: "/products/oniric", year: 2026 },
+  "no-aio": { href: "/products/no-aio", year: 2026 },
   macrobiotics: { href: "https://github.com/pablojarring/macrobiotics", year: 2026 },
   "nyc-tlc": { href: "https://github.com/pablojarring/NYCTLCTRIPSANALYSIS", year: 2026 },
   centinelagents: { href: "https://github.com/pablojarring/centinelagents", year: 2026 },
@@ -20,7 +21,7 @@ export const people: {
   {
     slug: "pablo",
     github: "https://github.com/pablojarring",
-    works: ["argos-suite", "no-aio", "macrobiotics", "nyc-tlc", "centinelagents"],
+    works: ["argos-suite", "oniric", "no-aio", "macrobiotics", "nyc-tlc", "centinelagents"],
   },
   {
     slug: "pietro",

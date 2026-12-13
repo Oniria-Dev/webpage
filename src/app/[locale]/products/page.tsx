@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { ProductRoom } from "../../../components/product-room";
 import { em } from "../../../components/section";
+import { RevealOnScroll } from "../../../components/reveal-on-scroll";
 
 export async function generateMetadata({
   params
@@ -29,6 +30,7 @@ export default function ProductsPage() {
         <p className="mt-6 max-w-[52ch] text-[clamp(18px,1.5vw,22px)] leading-snug">{t("intro")}</p>
       </div>
       <ProductRoom />
+      <RevealOnScroll />
     </main>
   );
 }

@@ -109,7 +109,7 @@
     "Products": {
         "Metadata": {
             "title": "Products",
-            "description": "Argos Suite and Oniric: the products Oniria designs and runs."
+            "description": "Argos Suite, Oniric and No AIO: the products Oniria designs, ships and runs."
         },
         "label": "Products",
         "title": "<em>Our own ideas,</em> running as systems.",
@@ -162,7 +162,21 @@
                     "guarderia": "Daycare",
                     "veterinaria": "Veterinary",
                     "finanzas": "Finance"
-                }
+                },
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "kinds of business in one system: daycare, grooming and veterinary"
+                    },
+                    {
+                        "value": "1",
+                        "label": "client and pet record, shared by every area"
+                    },
+                    {
+                        "value": "Web",
+                        "label": "runs in the browser, with nothing to install"
+                    }
+                ]
             },
             "oniric": {
                 "name": "Oniric",
@@ -202,9 +216,83 @@
                     "inicio": "Home",
                     "director": "Creative director",
                     "calendario": "Commercial calendar"
-                }
+                },
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "steps from your product photo to a finished ad"
+                    },
+                    {
+                        "value": "ES",
+                        "label": "built in Spanish, for Latin American businesses"
+                    },
+                    {
+                        "value": "Prepaid",
+                        "label": "credit packs: you pay only for what you generate"
+                    }
+                ]
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "category": "Open-source Chrome extension",
+                "tagline": "Google search, minus the AI summary.",
+                "description": "No AIO removes Google's AI Overview, and if you want, the AI Mode tab, from Google Search. Google offers no setting to turn AI Overviews off, so No AIO is that switch. It collects no data, it is open source under the MIT license, and it is not affiliated with Google.",
+                "forWhom": "Students, researchers and anyone who wants to read the sources before a summary of them.",
+                "solves": "Google puts an AI summary above the results and gives no way to turn it off. No AIO hides it as it loads, so the first thing you read is a real source.",
+                "features": [
+                    {
+                        "title": "Hide mode",
+                        "description": "The default. You keep the full results page, with images, videos and People also ask, and only the AI block goes."
+                    },
+                    {
+                        "title": "Web mode",
+                        "description": "Every search opens in Google's own Web filter, so the AI summary is never generated."
+                    },
+                    {
+                        "title": "AI Mode tab",
+                        "description": "One switch hides the AI Mode tab as well."
+                    },
+                    {
+                        "title": "Wherever Google is",
+                        "description": "Runs on Google's 187 official domains and recognizes the AI Overview title in 10 languages."
+                    },
+                    {
+                        "title": "Zero data",
+                        "description": "No analytics, no ads, no network requests and no remote code."
+                    },
+                    {
+                        "title": "Open source",
+                        "description": "MIT-licensed on GitHub. New languages and fixes come from people who use it."
+                    }
+                ],
+                "shots": {
+                    "antes-despues": "Before and after",
+                    "fuentes": "Sources first",
+                    "modos": "Two modes",
+                    "abierto": "Open source"
+                },
+                "highlights": [
+                    {
+                        "value": "187",
+                        "label": "official Google domains covered"
+                    },
+                    {
+                        "value": "10",
+                        "label": "languages it recognizes the AI Overview in"
+                    },
+                    {
+                        "value": "0",
+                        "label": "data collected: no tracking, no remote code"
+                    }
+                ]
             }
-        }
+        },
+        "links": {
+            "site": "Visit {name}",
+            "store": "Add to Chrome",
+            "github": "Source on GitHub"
+        },
+        "openSource": "Open source"
     },
     "About": {
         "Metadata": {
@@ -317,7 +405,9 @@
             "title": "Title",
             "photo": "Photo",
             "example": "Example",
-            "site": "Site"
+            "site": "Site",
+            "store": "Store",
+            "github": "GitHub"
         },
         "photo": "Crucita, Ecuador. 2026"
     },
@@ -387,6 +477,12 @@
                 "kind": "SaaS for pet-care businesses",
                 "description": "Daycare, grooming and veterinary care in one system, with finances for each area.",
                 "stack": "Oniria product"
+            },
+            "oniric": {
+                "name": "Oniric",
+                "kind": "AI advertising platform",
+                "description": "Video and image ads made with AI for Latin American businesses, guided step by step in Spanish.",
+                "stack": "Next.js · Supabase · Drizzle"
             },
             "no-aio": {
                 "name": "No AIO",

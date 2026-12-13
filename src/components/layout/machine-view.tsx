@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl"
 
 import { Link } from "@/src/i18n/navigation"
 import { people, works } from "@/src/lib/people"
-import { products } from "@/src/lib/products"
+import { linkOrder, products } from "@/src/lib/products"
 
 // The MACHINE side of the human / machine toggle: the whole site as plain text,
 // in the spirit of basement.studio's machine mode, but on white. It is always in
@@ -159,14 +159,16 @@ export function MachineView() {
             </Link>{" "}
             :: {prod(`items.${product.slug}.category`)}
             <p className="pl-[5ch] opacity-60">{prod(`items.${product.slug}.tagline`)}</p>
-            {product.url ? (
-              <p className="pl-[5ch]">
-                &gt; {m("fields.site")}:{" "}
-                <a href={product.url} target="_blank" rel="noopener noreferrer" className="normal-case underline underline-offset-4">
-                  {product.url.replace(/^https:\/\//, "")}
-                </a>
-              </p>
-            ) : null}
+            {linkOrder
+              .filter((key) => product.links[key])
+              .map((key) => (
+                <p key={key} className="pl-[5ch]">
+                  &gt; {m(`fields.${key}`)}:{" "}
+                  <a href={product.links[key]} target="_blank" rel="noopener noreferrer" className="normal-case underline underline-offset-4">
+                    {product.links[key]!.replace(/^https:\/\//, "")}
+                  </a>
+                </p>
+              ))}
           </li>
         ))}
       </ol>

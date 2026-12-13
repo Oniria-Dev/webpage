@@ -5,6 +5,7 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 
 import { Link } from "@/src/i18n/navigation"
+import { ProductLogo } from "@/src/components/product/product-logo"
 import { products } from "@/src/lib/products"
 
 const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]"
@@ -68,8 +69,11 @@ export function ProductIndex() {
           const name = t(`items.${product.slug}.name`)
           return (
             <li key={product.slug} data-reveal data-active={active === i || undefined} className={`${row} pointer-fine:data-active:text-[#0a0a0b]`} onMouseEnter={enter(i)} onFocus={enter(i)}>
-              <Link href={`/products/${product.slug}`} className={`grid grid-cols-12 items-baseline gap-x-6 gap-y-2 py-[clamp(12px,1.5vw,24px)] ${gutter}`}>
-                <span className="font-editorial col-span-12 text-[clamp(34px,6.4vw,112px)] leading-[0.98] font-bold md:col-span-8">{name}</span>
+              <Link href={`/products/${product.slug}`} className={`group/row grid grid-cols-12 items-center gap-x-6 gap-y-2 py-[clamp(12px,1.5vw,24px)] ${gutter}`}>
+                <span className="font-editorial col-span-12 flex items-center gap-[0.3em] text-[clamp(34px,6.4vw,112px)] leading-[0.98] font-bold md:col-span-8">
+                  <ProductLogo product={product} className="size-[0.7em] transition-transform duration-500 ease-out group-hover/row:scale-110 group-hover/row:-rotate-6" />
+                  {name}
+                </span>
                 <span className="col-span-12 text-[clamp(17px,1.3vw,19px)] leading-snug md:col-span-4">
                   {t(`items.${product.slug}.category`)}
                   <br />
