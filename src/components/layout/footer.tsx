@@ -27,6 +27,9 @@ function Footer() {
             <Link href="/about" className={linkClass}>
               {t("about")}
             </Link>
+            <Link href="/people" className={linkClass}>
+              {t("people")}
+            </Link>
             <a href="mailto:info@oniriasolutions.com" className={linkClass}>
               info@oniriasolutions.com
             </a>
@@ -37,6 +40,14 @@ function Footer() {
               className={linkClass}
             >
               instagram
+            </a>
+            <a
+              href="https://github.com/Oniria-Dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              github
             </a>
           </nav>
         </div>

@@ -10,6 +10,7 @@ import { Cedula } from "@/src/components/cedula";
 import { HeroTitle } from "@/src/components/hero-title";
 import { RevealOnScroll } from "@/src/components/reveal-on-scroll";
 import { Link } from "@/src/i18n/navigation";
+import { people } from "@/src/lib/people";
 
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default function LandingPage() {
   const nav = useTranslations("Navigation");
   const what = home.raw("what.items") as { title: string; description: string; example: string }[];
   const beliefs = useTranslations("Philosophy").raw("items") as { title: string }[];
+  const team = useTranslations("People");
 
   return (
     <main className="min-h-dvh bg-white">
@@ -151,6 +153,46 @@ export default function LandingPage() {
             className="font-editorial text-[clamp(20px,1.8vw,28px)] underline decoration-1 underline-offset-[6px] transition-opacity hover:opacity-55 active:opacity-55"
           >
             “{nav("philosophy")}” →
+          </Link>
+        </p>
+      </section>
+
+      {/* Who builds it: each name large with its role, linking to that person's
+          work, so clients see the team and recruiters find each of us. */}
+      <section
+        aria-labelledby="people-title"
+        className="px-[calc(clamp(4px,1.5vw,16px)+24px)] pb-[clamp(120px,14vw,224px)]"
+      >
+        <h2
+          id="people-title"
+          data-reveal
+          className="font-editorial text-[clamp(44px,6.4vw,112px)] leading-[0.98] font-bold tracking-normal"
+        >
+          {home("people.title")}
+        </h2>
+        <ul role="list" className="mt-[clamp(40px,5vw,80px)] flex flex-col gap-[clamp(24px,3vw,48px)]">
+          {people.map((person) => (
+            <li key={person.slug} data-reveal>
+              <Link
+                href={`/people#${person.slug}`}
+                className="grid items-baseline gap-x-8 gap-y-2 transition-opacity hover:opacity-55 active:opacity-55 md:grid-cols-12"
+              >
+                <span className="font-editorial text-[clamp(36px,5.6vw,96px)] leading-none tracking-normal md:col-span-8">
+                  {team(`items.${person.slug}.name`)}
+                </span>
+                <span className="text-[clamp(18px,1.5vw,22px)] leading-snug md:col-span-4">
+                  {team(`items.${person.slug}.role`)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p data-reveal className="mt-[clamp(40px,5vw,80px)]">
+          <Link
+            href="/people"
+            className="font-editorial text-[clamp(20px,1.8vw,28px)] underline decoration-1 underline-offset-[6px] transition-opacity hover:opacity-55 active:opacity-55"
+          >
+            {home("people.more")} →
           </Link>
         </p>
       </section>

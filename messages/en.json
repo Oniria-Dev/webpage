@@ -10,6 +10,7 @@
         "products": "Products",
         "services": "What we do?",
         "about": "About",
+        "people": "People",
         "philosophy": "Philosophy",
         "menu": "Menu",
         "theme": "Toggle theme",
@@ -99,6 +100,10 @@
         },
         "contact": {
             "title": "Let's build something big."
+        },
+        "people": {
+            "title": "Who builds it",
+            "more": "Meet the people"
         }
     },
     "Products": {
@@ -298,7 +303,8 @@
             "how": "How we work",
             "origin": "Origin",
             "philosophy": "Philosophy",
-            "contact": "Contact"
+            "contact": "Contact",
+            "people": "People"
         },
         "fields": {
             "name": "Name",
@@ -353,5 +359,65 @@
             }
         ],
         "cta": "Sound right? Write to us."
+    },
+    "People": {
+        "Metadata": {
+            "title": "People",
+            "description": "The people behind Oniria and the work each of us has shipped."
+        },
+        "title": "<em>Small team,</em> real work.",
+        "lead": "Oniria is two people who have been building together since 2019. Here is each of us, and the work we have shipped for clients, for the open web and for ourselves.",
+        "work": "Selected work",
+        "contact": "Building something, or hiring for your team? Write to us.",
+        "items": {
+            "pablo": {
+                "name": "Pablo Jarrín",
+                "role": "Founder · Data and AI",
+                "bio": "Computer science at USFQ, class of 2026. Builds data pipelines, AI agents and the products that run on them, from the database to the screen."
+            },
+            "pietro": {
+                "name": "Pietro Muñoz",
+                "role": "Engineering · Product",
+                "bio": "Pablo's programming-competition partner since 2019. Co-built Argos Suite and built this website."
+            }
+        },
+        "works": {
+            "argos-suite": {
+                "name": "Argos Suite",
+                "kind": "SaaS for pet-care businesses",
+                "description": "Daycare, grooming and veterinary care in one system, with finances for each area.",
+                "stack": "Oniria product"
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "kind": "Open-source Chrome extension",
+                "description": "Hides Google's AI Overview from search results. Public on the Chrome Web Store.",
+                "stack": "Chrome extension · open source"
+            },
+            "macrobiotics": {
+                "name": "Macrobiotics & Organics",
+                "kind": "Client platform",
+                "description": "Bilingual product catalog and admin platform for a health-food brand, deployed in production.",
+                "stack": "Next.js 16 · PostgreSQL · Redis · Auth.js · Docker"
+            },
+            "nyc-tlc": {
+                "name": "NYC taxi trips pipeline",
+                "kind": "Data engineering",
+                "description": "ELT pipeline over New York City taxi trip records, from raw files to an analysis-ready model.",
+                "stack": "Spark · Snowflake · Python"
+            },
+            "centinelagents": {
+                "name": "CentinelAgents",
+                "kind": "AI agents · security",
+                "description": "AI agents that triage software vulnerabilities.",
+                "stack": "LangGraph · Anthropic or OpenAI"
+            },
+            "oniria-web": {
+                "name": "oniriasolutions.com",
+                "kind": "Website",
+                "description": "This site: bilingual, with a human mode and a plain-text machine mode.",
+                "stack": "Next.js 16 · Tailwind 4 · next-intl"
+            }
+        }
     }
 }
