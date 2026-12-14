@@ -10,6 +10,7 @@
         "products": "Products",
         "services": "What we do?",
         "about": "About",
+        "people": "People",
         "philosophy": "Philosophy",
         "menu": "Menu",
         "theme": "Toggle theme",
@@ -99,12 +100,16 @@
         },
         "contact": {
             "title": "Let's build something big."
+        },
+        "people": {
+            "title": "Who builds it",
+            "more": "Meet the people"
         }
     },
     "Products": {
         "Metadata": {
             "title": "Products",
-            "description": "Argos Suite and Oniric: the products Oniria designs and runs."
+            "description": "Argos Suite, Oniric and No AIO: the products Oniria designs, ships and runs."
         },
         "label": "Products",
         "title": "<em>Our own ideas,</em> running as systems.",
@@ -157,7 +162,21 @@
                     "guarderia": "Daycare",
                     "veterinaria": "Veterinary",
                     "finanzas": "Finance"
-                }
+                },
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "kinds of business in one system: daycare, grooming and veterinary"
+                    },
+                    {
+                        "value": "1",
+                        "label": "client and pet record, shared by every area"
+                    },
+                    {
+                        "value": "Web",
+                        "label": "runs in the browser, with nothing to install"
+                    }
+                ]
             },
             "oniric": {
                 "name": "Oniric",
@@ -197,8 +216,128 @@
                     "inicio": "Home",
                     "director": "Creative director",
                     "calendario": "Commercial calendar"
-                }
+                },
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "steps from your product photo to a finished ad"
+                    },
+                    {
+                        "value": "ES",
+                        "label": "built in Spanish, for Latin American businesses"
+                    },
+                    {
+                        "value": "Prepaid",
+                        "label": "credit packs: you pay only for what you generate"
+                    }
+                ]
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "category": "Open-source Chrome extension",
+                "tagline": "Google search, minus the AI summary.",
+                "description": "No AIO removes Google's AI Overview, and if you want, the AI Mode tab, from Google Search. Google offers no setting to turn AI Overviews off, so No AIO is that switch. It collects no data, it is open source under the MIT license, and it is not affiliated with Google.",
+                "forWhom": "Students, researchers and anyone who wants to read the sources before a summary of them.",
+                "solves": "Google puts an AI summary above the results and gives no way to turn it off. No AIO hides it as it loads, so the first thing you read is a real source.",
+                "features": [
+                    {
+                        "title": "Hide mode",
+                        "description": "The default. You keep the full results page, with images, videos and People also ask, and only the AI block goes."
+                    },
+                    {
+                        "title": "Web mode",
+                        "description": "Every search opens in Google's own Web filter, so the AI summary is never generated."
+                    },
+                    {
+                        "title": "AI Mode tab",
+                        "description": "One switch hides the AI Mode tab as well."
+                    },
+                    {
+                        "title": "Wherever Google is",
+                        "description": "Runs on Google's 187 official domains and recognizes the AI Overview title in 10 languages."
+                    },
+                    {
+                        "title": "Zero data",
+                        "description": "No analytics, no ads, no network requests and no remote code."
+                    },
+                    {
+                        "title": "Open source",
+                        "description": "MIT-licensed on GitHub. New languages and fixes come from people who use it."
+                    }
+                ],
+                "shots": {
+                    "antes-despues": "Before and after",
+                    "fuentes": "Sources first",
+                    "modos": "Two modes",
+                    "abierto": "Open source"
+                },
+                "highlights": [
+                    {
+                        "value": "187",
+                        "label": "official Google domains covered"
+                    },
+                    {
+                        "value": "10",
+                        "label": "languages it recognizes the AI Overview in"
+                    },
+                    {
+                        "value": "0",
+                        "label": "data collected: no tracking, no remote code"
+                    }
+                ]
             }
+        },
+        "links": {
+            "site": "Visit {name}",
+            "store": "Add to Chrome",
+            "github": "Source on GitHub"
+        },
+        "openSource": "Open source",
+        "art": {
+            "argos-suite": {
+                "alt": "Argos Suite poster: one client and pet record, shared by daycare, grooming and veterinary care.",
+                "record": "Client and pet record",
+                "pet": "Luna",
+                "breed": "Golden retriever · 4 years",
+                "rows": [
+                    {
+                        "area": "Daycare",
+                        "note": "Checked in at 8:12"
+                    },
+                    {
+                        "area": "Grooming",
+                        "note": "Bath and haircut at 11:00"
+                    },
+                    {
+                        "area": "Veterinary",
+                        "note": "Vaccine due on Friday"
+                    }
+                ]
+            },
+            "oniric": {
+                "alt": "Oniric poster: a one-line request turning into a finished vertical video ad.",
+                "prompt": "An ad for my bakery's weekend sale",
+                "steps": [
+                    "Photo",
+                    "Style",
+                    "Ad"
+                ],
+                "ad": "Ad",
+                "caption": "Weekend sale",
+                "business": "Your bakery"
+            },
+            "no-aio": {
+                "alt": "No AIO poster: a search results page where the AI Overview is struck through and folds away.",
+                "query": "best hiking boots for rain",
+                "tabs": [
+                    "All",
+                    "Images",
+                    "Videos",
+                    "AI Mode"
+                ],
+                "overview": "AI Overview"
+            },
+            "next": "The next piece, still in the works."
         }
     },
     "About": {
@@ -298,7 +437,8 @@
             "how": "How we work",
             "origin": "Origin",
             "philosophy": "Philosophy",
-            "contact": "Contact"
+            "contact": "Contact",
+            "people": "People"
         },
         "fields": {
             "name": "Name",
@@ -311,7 +451,9 @@
             "title": "Title",
             "photo": "Photo",
             "example": "Example",
-            "site": "Site"
+            "site": "Site",
+            "store": "Store",
+            "github": "GitHub"
         },
         "photo": "Crucita, Ecuador. 2026"
     },
@@ -353,5 +495,71 @@
             }
         ],
         "cta": "Sound right? Write to us."
+    },
+    "People": {
+        "Metadata": {
+            "title": "People",
+            "description": "The people behind Oniria and the work each of us has shipped."
+        },
+        "title": "<em>Small team,</em> real work.",
+        "lead": "Oniria is two people who have been building together since 2019. Here is each of us, and the work we have shipped for clients, for the open web and for ourselves.",
+        "work": "Selected work",
+        "contact": "Building something, or hiring for your team? Write to us.",
+        "items": {
+            "pablo": {
+                "name": "Pablo Jarrín",
+                "role": "Founder · Data and AI",
+                "bio": "Computer science at USFQ, class of 2026. Builds data pipelines, AI agents and the products that run on them, from the database to the screen."
+            },
+            "pietro": {
+                "name": "Pietro Muñoz",
+                "role": "Co-founder · Software development",
+                "bio": "Co-founder of Oniria and Pablo's programming-competition partner since 2019. Develops Oniria's products, from Argos Suite to this website."
+            }
+        },
+        "works": {
+            "argos-suite": {
+                "name": "Argos Suite",
+                "kind": "SaaS for pet-care businesses",
+                "description": "Daycare, grooming and veterinary care in one system, with finances for each area.",
+                "stack": "Oniria product"
+            },
+            "oniric": {
+                "name": "Oniric",
+                "kind": "AI advertising platform",
+                "description": "Video and image ads made with AI for Latin American businesses, guided step by step in Spanish.",
+                "stack": "Next.js · Supabase · Drizzle"
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "kind": "Open-source Chrome extension",
+                "description": "Hides Google's AI Overview from search results. Public on the Chrome Web Store.",
+                "stack": "Chrome extension · open source"
+            },
+            "macrobiotics": {
+                "name": "Macrobiotics & Organics",
+                "kind": "Client platform",
+                "description": "Bilingual product catalog and admin platform for a health-food brand, deployed in production.",
+                "stack": "Next.js 16 · PostgreSQL · Redis · Auth.js · Docker"
+            },
+            "nyc-tlc": {
+                "name": "NYC taxi trips pipeline",
+                "kind": "Data engineering",
+                "description": "ELT pipeline over New York City taxi trip records, from raw files to an analysis-ready model.",
+                "stack": "Spark · Snowflake · Python"
+            },
+            "centinelagents": {
+                "name": "CentinelAgents",
+                "kind": "AI agents · security",
+                "description": "AI agents that triage software vulnerabilities.",
+                "stack": "LangGraph · Anthropic or OpenAI"
+            },
+            "oniria-web": {
+                "name": "oniriasolutions.com",
+                "kind": "Website",
+                "description": "This site: bilingual, with a human mode and a plain-text machine mode.",
+                "stack": "Next.js 16 · Tailwind 4 · next-intl"
+            }
+        }
     }
 }

@@ -12,6 +12,7 @@ const links = [
   { href: "/products", key: "products" },
   { href: "/#que-hacemos", key: "services" },
   { href: "/about", key: "about" },
+  { href: "/people", key: "people" },
   { href: "/philosophy", key: "philosophy" },
 ] as const
 

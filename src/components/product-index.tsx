@@ -1,25 +1,28 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import { useTranslations } from "next-intl"
 
 import { Link } from "@/src/i18n/navigation"
+import { NextArt, ProductArt } from "@/src/components/product/product-art"
+import { ProductLogo } from "@/src/components/product/product-logo"
 import { products } from "@/src/lib/products"
 
 const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]"
 
 /**
- * The products as a list on the black field. With a mouse, a white bar slides
- * to the row under the pointer or focus and that product's first shot opens
- * from its centre, inverted wherever it crosses the bar. On touch every shot
- * sits under its row. The last row is the piece still to come.
+ * The products as a list on the black field, with a stage beside it. With a
+ * mouse, a white bar slides to the row under the pointer or focus and the stage
+ * opens that product's poster from its centre; at rest the stage shows the
+ * first one, so the field is never empty. On touch, or on a narrow screen,
+ * each poster sits under its row. The last row is the piece still to come.
  */
 export function ProductIndex() {
   const t = useTranslations("Products")
   const [active, setActive] = React.useState<number | null>(null)
   const [bar, setBar] = React.useState({ top: 0, height: 0 })
-  const shots = React.useRef<HTMLDivElement>(null)
+  const stage = React.useRef<HTMLDivElement>(null)
+  const shown = active ?? 0
 
   const enter = (i: number) => (e: React.SyntheticEvent<HTMLLIElement>) => {
     setActive(i)
@@ -27,77 +30,84 @@ export function ProductIndex() {
   }
   const leave = () => {
     setActive(null)
-    shots.current?.style.setProperty("--x", "0px")
-    shots.current?.style.setProperty("--y", "0px")
+    stage.current?.style.setProperty("--x", "0px")
+    stage.current?.style.setProperty("--y", "0px")
   }
-  // The open shot drifts up to 10px toward the pointer; the CSS transition smooths it.
+  // The poster drifts up to 10px toward the pointer; the CSS transition smooths it.
   const drift = (e: React.MouseEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
-    shots.current?.style.setProperty("--x", `${((e.clientX - box.left) / box.width - 0.5) * 20}px`)
-    shots.current?.style.setProperty("--y", `${((e.clientY - box.top) / box.height - 0.5) * 20}px`)
+    stage.current?.style.setProperty("--x", `${((e.clientX - box.left) / box.width - 0.5) * 20}px`)
+    stage.current?.style.setProperty("--y", `${((e.clientY - box.top) / box.height - 0.5) * 20}px`)
   }
 
-  const row = "transition-colors duration-300"
+  const panel = (i: number, art: React.ReactNode, key: string) => (
+    <div
+      key={key}
+      data-active={shown === i || undefined}
+      className="absolute inset-0 transition-[clip-path] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] [clip-path:inset(50%)] data-active:z-10 data-active:[clip-path:inset(0)] motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:[clip-path:none] motion-reduce:data-active:opacity-100"
+    >
+      {art}
+    </div>
+  )
 
   return (
-    <div className="relative" onMouseMove={drift} onMouseLeave={leave}>
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 hidden bg-white opacity-0 transition-[translate,height,opacity] duration-350 ease-out data-active:opacity-100 motion-reduce:transition-none pointer-fine:block"
-        data-active={active !== null || undefined}
-        style={{ translate: `0 ${bar.top}px`, height: bar.height }}
-      />
-      <div
-        ref={shots}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden translate-x-(--x) translate-y-(--y) mix-blend-difference transition-transform duration-300 ease-out motion-reduce:translate-none pointer-fine:block"
-      >
-        {products.map((product, i) => (
-          <div
-            key={product.slug}
-            data-active={active === i || undefined}
-            className="absolute top-1/2 left-[35%] aspect-[16/10] w-[min(30rem,30vw)] -translate-y-1/2 transition-[clip-path] duration-600 ease-[cubic-bezier(0.65,0,0.35,1)] [clip-path:inset(50%)] data-active:z-10 data-active:[clip-path:inset(0)] motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:[clip-path:none] motion-reduce:data-active:opacity-100"
+    <div className="relative pointer-fine:md:grid pointer-fine:md:grid-cols-12" onMouseMove={drift} onMouseLeave={leave}>
+      <div className="relative pointer-fine:md:col-span-7">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 hidden bg-white opacity-0 transition-[translate,height,opacity] duration-350 ease-out data-active:opacity-100 motion-reduce:transition-none pointer-fine:md:block"
+          data-active={active !== null || undefined}
+          style={{ translate: `0 ${bar.top}px`, height: bar.height }}
+        />
+        <ul role="list" className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && leave()}>
+          {products.map((product, i) => {
+            const name = t(`items.${product.slug}.name`)
+            return (
+              <li key={product.slug} data-reveal data-active={active === i || undefined} className="transition-colors duration-300 pointer-fine:data-active:text-[#0a0a0b]" onMouseEnter={enter(i)} onFocus={enter(i)}>
+                <Link href={`/products/${product.slug}`} className={`group/row flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
+                  <span className="flex items-baseline gap-4 text-[15px] tracking-wide opacity-60">
+                    <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      {t(`items.${product.slug}.category`)} · {product.year}
+                    </span>
+                  </span>
+                  <span className="font-editorial flex items-center gap-[0.3em] text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold">
+                    <ProductLogo product={product} className="size-[0.7em] transition-transform duration-500 ease-out group-hover/row:scale-110 group-hover/row:-rotate-6" />
+                    {name}
+                    <span aria-hidden="true" className="ml-auto text-[0.4em] opacity-0 transition-[opacity,translate] duration-300 group-hover/row:translate-x-2 group-hover/row:opacity-100 group-focus-visible/row:opacity-100">
+                      →
+                    </span>
+                  </span>
+                </Link>
+                <div className={`pb-[clamp(20px,3vw,40px)] ${gutter} pointer-fine:md:hidden`}>
+                  <ProductArt product={product} />
+                </div>
+              </li>
+            )
+          })}
+          <li
+            data-reveal
+            data-active={active === products.length || undefined}
+            className="transition-colors duration-300 pointer-fine:data-active:text-[#0a0a0b]"
+            onMouseEnter={enter(products.length)}
           >
-            <Image src={`/products/${product.dir}/${product.images[0]}.webp`} alt="" fill sizes="30rem" className="object-cover" />
-          </div>
-        ))}
+            <p className={`flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
+              <span className="text-[15px] tracking-wide tabular-nums opacity-60">{String(products.length + 1).padStart(2, "0")}</span>
+              <span className="font-editorial text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
+            </p>
+          </li>
+        </ul>
       </div>
 
-      <ul role="list" className="relative" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && leave()}>
-        {products.map((product, i) => {
-          const name = t(`items.${product.slug}.name`)
-          return (
-            <li key={product.slug} data-reveal data-active={active === i || undefined} className={`${row} pointer-fine:data-active:text-[#0a0a0b]`} onMouseEnter={enter(i)} onFocus={enter(i)}>
-              <Link href={`/products/${product.slug}`} className={`grid grid-cols-12 items-baseline gap-x-6 gap-y-2 py-[clamp(12px,1.5vw,24px)] ${gutter}`}>
-                <span className="font-editorial col-span-12 text-[clamp(34px,6.4vw,112px)] leading-[0.98] font-bold md:col-span-8">{name}</span>
-                <span className="col-span-12 text-[clamp(17px,1.3vw,19px)] leading-snug md:col-span-4">
-                  {t(`items.${product.slug}.category`)}
-                  <br />
-                  {product.year}
-                </span>
-              </Link>
-              <Image
-                src={`/products/${product.dir}/${product.images[0]}.webp`}
-                alt={`${name}: ${t(`items.${product.slug}.shots.${product.images[0]}`)}`}
-                width={1440}
-                height={900}
-                sizes="100vw"
-                className="mb-[clamp(12px,1.5vw,24px)] h-auto w-full pointer-fine:hidden"
-              />
-            </li>
-          )
-        })}
-        <li
-          data-reveal
-          data-active={active === products.length || undefined}
-          className={`${row} text-white/40 pointer-fine:data-active:text-[#0a0a0b]/40`}
-          onMouseEnter={enter(products.length)}
-        >
-          <p className={`font-editorial py-[clamp(12px,1.5vw,24px)] text-[clamp(34px,6.4vw,112px)] leading-[0.98] font-bold ${gutter}`}>
-            {t("next")}
-          </p>
-        </li>
-      </ul>
+      {/* The stage: sticky beside the list while it scrolls past. */}
+      <div aria-hidden="true" className="hidden pr-[calc(clamp(4px,1.5vw,16px)+24px)] pointer-fine:md:col-span-5 pointer-fine:md:block">
+        <div className="sticky top-[max(24px,calc(50vh-15vw))]">
+          <div ref={stage} className="relative aspect-[16/10] translate-x-(--x) translate-y-(--y) transition-transform duration-300 ease-out motion-reduce:translate-none">
+            {products.map((product, i) => panel(i, <ProductArt product={product} />, product.slug))}
+            {panel(products.length, <NextArt />, "next")}
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

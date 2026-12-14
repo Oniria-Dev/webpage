@@ -2,7 +2,8 @@ import { Fragment } from "react"
 import { useTranslations } from "next-intl"
 
 import { Link } from "@/src/i18n/navigation"
-import { products } from "@/src/lib/products"
+import { people, works } from "@/src/lib/people"
+import { linkOrder, products } from "@/src/lib/products"
 
 // The MACHINE side of the human / machine toggle: the whole site as plain text,
 // in the spirit of basement.studio's machine mode, but on white. It is always in
@@ -63,11 +64,13 @@ export function MachineView() {
   const home = useTranslations("Home")
   const prod = useTranslations("Products")
   const philosophy = useTranslations("Philosophy")
+  const team = useTranslations("People")
 
   const links = [
     { href: "/", label: m("home") },
     { href: "/products", label: nav("products") },
     { href: "/about", label: nav("about") },
+    { href: "/people", label: nav("people") },
     { href: "/philosophy", label: nav("philosophy") },
   ]
   const what = home.raw("what.items") as Item[]
@@ -156,14 +159,37 @@ export function MachineView() {
             </Link>{" "}
             :: {prod(`items.${product.slug}.category`)}
             <p className="pl-[5ch] opacity-60">{prod(`items.${product.slug}.tagline`)}</p>
-            {product.url ? (
-              <p className="pl-[5ch]">
-                &gt; {m("fields.site")}:{" "}
-                <a href={product.url} target="_blank" rel="noopener noreferrer" className="normal-case underline underline-offset-4">
-                  {product.url.replace(/^https:\/\//, "")}
-                </a>
+            {linkOrder
+              .filter((key) => product.links[key])
+              .map((key) => (
+                <p key={key} className="pl-[5ch]">
+                  &gt; {m(`fields.${key}`)}:{" "}
+                  <a href={product.links[key]} target="_blank" rel="noopener noreferrer" className="normal-case underline underline-offset-4">
+                    {product.links[key]!.replace(/^https:\/\//, "")}
+                  </a>
+                </p>
+              ))}
+          </li>
+        ))}
+      </ol>
+
+      <Rule label={m("sections.people")} />
+      <ol className="max-w-[70ch] space-y-4">
+        {people.map((person) => (
+          <li key={person.slug}>
+            <p>
+              {team(`items.${person.slug}.name`)} :: {team(`items.${person.slug}.role`)}
+            </p>
+            <p className="pl-[5ch] opacity-60">{team(`items.${person.slug}.bio`)}</p>
+            {person.works.map((slug) => (
+              <p key={slug} className="pl-[5ch]">
+                &gt;{" "}
+                <a href={works[slug].href} className="underline underline-offset-4">
+                  {team(`works.${slug}.name`)}
+                </a>{" "}
+                :: {team(`works.${slug}.kind`)}
               </p>
-            ) : null}
+            ))}
           </li>
         ))}
       </ol>
