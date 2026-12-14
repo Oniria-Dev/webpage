@@ -292,7 +292,53 @@
             "store": "Agregar a Chrome",
             "github": "Código en GitHub"
         },
-        "openSource": "Código abierto"
+        "openSource": "Código abierto",
+        "art": {
+            "argos-suite": {
+                "alt": "Cartel de Argos Suite: una sola ficha de cliente y mascota, compartida por guardería, peluquería y veterinaria.",
+                "record": "Ficha de cliente y mascota",
+                "pet": "Luna",
+                "breed": "Golden retriever · 4 años",
+                "rows": [
+                    {
+                        "area": "Guardería",
+                        "note": "Ingresó a las 8:12"
+                    },
+                    {
+                        "area": "Peluquería",
+                        "note": "Baño y corte a las 11:00"
+                    },
+                    {
+                        "area": "Veterinaria",
+                        "note": "Vacuna pendiente el viernes"
+                    }
+                ]
+            },
+            "oniric": {
+                "alt": "Cartel de Oniric: un pedido de una línea que se convierte en un anuncio vertical en video.",
+                "prompt": "Un anuncio para la promo de mi panadería",
+                "steps": [
+                    "Foto",
+                    "Estilo",
+                    "Anuncio"
+                ],
+                "ad": "Anuncio",
+                "caption": "Promo de fin de semana",
+                "business": "Tu panadería"
+            },
+            "no-aio": {
+                "alt": "Cartel de No AIO: una página de resultados donde la vista creada con IA aparece tachada y se pliega.",
+                "query": "mejores botas para la lluvia",
+                "tabs": [
+                    "Todo",
+                    "Imágenes",
+                    "Videos",
+                    "Modo IA"
+                ],
+                "overview": "Vista creada con IA"
+            },
+            "next": "La próxima pieza, todavía en obra."
+        }
     },
     "About": {
         "Metadata": {

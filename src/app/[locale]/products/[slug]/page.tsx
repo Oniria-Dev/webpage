@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { Cedula } from "../../../../components/cedula";
-import { TypeCover } from "../../../../components/product-room";
 import { ProductHighlights, type Highlight } from "../../../../components/product/product-highlights";
 import { ProductLinks } from "../../../../components/product/product-links";
 import { ProductLogo } from "../../../../components/product/product-logo";
-import { ProductReel } from "../../../../components/product/product-reel";
+import { ProductArt } from "../../../../components/product/product-art";
 import { RevealOnScroll } from "../../../../components/reveal-on-scroll";
 import { Section, plain } from "../../../../components/section";
 import { products } from "../../../../lib/products";
@@ -28,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// The product as a room of its own: the main shot full-bleed with its Cedula,
-// then who it is for and what it solves, its features and every screen.
+// The product as a room of its own: its poster full-bleed with its Cedula, then
+// who it is for and what it solves, its features and every screen.
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
@@ -38,17 +37,13 @@ export default async function ProductPage({ params }: Props) {
   const t = await getTranslations("Products");
   const item = `items.${product.slug}` as const;
   const name = t(`${item}.name`);
-  const [main, ...screens] = product.images;
+  const screens = product.images;
   const label = (image: string) => t(`${item}.shots.${image}`);
 
   return (
     <main className="bg-white text-[#0a0a0b]">
       <figure>
-        {main ? (
-          <ProductReel dir={product.dir} images={product.images} labels={product.images.map(label)} name={name} priority />
-        ) : (
-          <TypeCover name={name} />
-        )}
+        <ProductArt product={product} />
         <div className={`relative z-10 -mt-8 ${gutter}`}>
           <Cedula
             as="figcaption"

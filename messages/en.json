@@ -292,7 +292,53 @@
             "store": "Add to Chrome",
             "github": "Source on GitHub"
         },
-        "openSource": "Open source"
+        "openSource": "Open source",
+        "art": {
+            "argos-suite": {
+                "alt": "Argos Suite poster: one client and pet record, shared by daycare, grooming and veterinary care.",
+                "record": "Client and pet record",
+                "pet": "Luna",
+                "breed": "Golden retriever · 4 years",
+                "rows": [
+                    {
+                        "area": "Daycare",
+                        "note": "Checked in at 8:12"
+                    },
+                    {
+                        "area": "Grooming",
+                        "note": "Bath and haircut at 11:00"
+                    },
+                    {
+                        "area": "Veterinary",
+                        "note": "Vaccine due on Friday"
+                    }
+                ]
+            },
+            "oniric": {
+                "alt": "Oniric poster: a one-line request turning into a finished vertical video ad.",
+                "prompt": "An ad for my bakery's weekend sale",
+                "steps": [
+                    "Photo",
+                    "Style",
+                    "Ad"
+                ],
+                "ad": "Ad",
+                "caption": "Weekend sale",
+                "business": "Your bakery"
+            },
+            "no-aio": {
+                "alt": "No AIO poster: a search results page where the AI Overview is struck through and folds away.",
+                "query": "best hiking boots for rain",
+                "tabs": [
+                    "All",
+                    "Images",
+                    "Videos",
+                    "AI Mode"
+                ],
+                "overview": "AI Overview"
+            },
+            "next": "The next piece, still in the works."
+        }
     },
     "About": {
         "Metadata": {
