@@ -72,7 +72,7 @@ function ArgosArt({ t, product }: ArtProps) {
         </div>
 
         {/* The record itself. */}
-        <div className="absolute top-1/2 left-1/2 w-[25cqw] -translate-x-1/2 -translate-y-1/2 -rotate-3 rounded-[1.4cqw] bg-[#fbf5ee] p-[1.8cqw] shadow-[0_2.4cqw_4cqw_rgb(28_25_23/0.35)]">
+        <div className="absolute top-1/2 left-1/2 w-[28cqw] -translate-x-1/2 -translate-y-1/2 -rotate-3 rounded-[1.4cqw] bg-[#fbf5ee] p-[1.8cqw] shadow-[0_2.4cqw_4cqw_rgb(28_25_23/0.35)]">
           <div className="flex items-center gap-[1.2cqw]">
             <Image src={`/products/${product.dir}/logo.svg`} alt="" width={64} height={64} unoptimized className="size-[4.4cqw]" />
             <div className="min-w-0">

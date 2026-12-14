@@ -93,7 +93,7 @@ export function ProductIndex() {
           >
             <p className={`flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
               <span className="text-[15px] tracking-wide tabular-nums opacity-60">{String(products.length + 1).padStart(2, "0")}</span>
-              <span className="font-editorial text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold text-transparent [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
+              <span className="font-editorial text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
             </p>
           </li>
         </ul>
