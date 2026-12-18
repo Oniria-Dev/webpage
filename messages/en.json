@@ -1,6 +1,5 @@
 {
     "LocaleSwitcher": {
-        "select_language": "English",
         "language": {
             "en": "English",
             "es": "Spanish"
@@ -13,7 +12,6 @@
         "people": "People",
         "philosophy": "Philosophy",
         "menu": "Menu",
-        "theme": "Toggle theme",
         "tagline": "From dream to system.",
         "signature": "From the center of the world, for the rest of it.",
         "origin": "0° · Quito, Ecuador"
@@ -120,9 +118,6 @@
         "includes": {
             "title": "<em>From the screen</em> to daily work."
         },
-        "screens": {
-            "title": "<em>One idea</em> per screen."
-        },
         "items": {
             "argos-suite": {
                 "name": "Argos Suite",
@@ -157,12 +152,6 @@
                         "description": "Each business turns on only what it uses. A grooming salon never sees the clinic screens."
                     }
                 ],
-                "shots": {
-                    "panel": "Overview",
-                    "guarderia": "Daycare",
-                    "veterinaria": "Veterinary",
-                    "finanzas": "Finance"
-                },
                 "highlights": [
                     {
                         "value": "3",
@@ -211,12 +200,6 @@
                         "description": "You buy small credit packs and pay only for what you generate."
                     }
                 ],
-                "shots": {
-                    "crear": "Create an ad",
-                    "inicio": "Home",
-                    "director": "Creative director",
-                    "calendario": "Commercial calendar"
-                },
                 "highlights": [
                     {
                         "value": "3",
@@ -265,12 +248,6 @@
                         "description": "MIT-licensed on GitHub. New languages and fixes come from people who use it."
                     }
                 ],
-                "shots": {
-                    "antes-despues": "Before and after",
-                    "fuentes": "Sources first",
-                    "modos": "Two modes",
-                    "abierto": "Open source"
-                },
                 "highlights": [
                     {
                         "value": "187",

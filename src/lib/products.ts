@@ -1,4 +1,4 @@
-// Copy lives in messages/*.json under Products.items.<slug>; images in public/products/<dir>/<name>.webp
+// Copy lives in messages/*.json under Products.items.<slug>
 // and each product's logo in public/products/<dir>/logo.svg.
 // `year` goes on the product's Cedula, after its category. `accent` is the product's own brand
 // colour, used for the glow behind its logo. `links` lists where people can use or read it:
@@ -9,7 +9,6 @@ export type ProductLinks = { site?: string; store?: string; github?: string }
 export type Product = {
   slug: string
   dir: string
-  images: readonly string[]
   year: number
   accent: string
   openSource?: boolean
@@ -20,7 +19,6 @@ export const products: readonly Product[] = [
   {
     slug: "argos-suite",
     dir: "argos",
-    images: ["panel", "guarderia", "veterinaria", "finanzas"],
     year: 2026,
     accent: "#ea580c",
     links: { site: "https://argos.oniriasolutions.com" },
@@ -28,7 +26,6 @@ export const products: readonly Product[] = [
   {
     slug: "oniric",
     dir: "oniric",
-    images: ["crear", "inicio", "director", "calendario"],
     year: 2026,
     accent: "#d946ef",
     links: { site: "https://oniric.oniriasolutions.com" },
@@ -36,7 +33,6 @@ export const products: readonly Product[] = [
   {
     slug: "no-aio",
     dir: "no-aio",
-    images: ["antes-despues", "fuentes", "modos", "abierto"],
     year: 2026,
     accent: "#8b5cf6",
     openSource: true,
