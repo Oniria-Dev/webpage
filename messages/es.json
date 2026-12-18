@@ -1,6 +1,5 @@
 {
     "LocaleSwitcher": {
-        "select_language": "Español",
         "language": {
             "en": "Inglés",
             "es": "Español"
@@ -13,7 +12,6 @@
         "people": "Equipo",
         "philosophy": "Filosofía",
         "menu": "Menú",
-        "theme": "Cambiar tema",
         "tagline": "Del sueño al sistema.",
         "signature": "Desde el centro del mundo, para todo el mundo",
         "origin": "0° · Quito, Ecuador"
@@ -120,9 +118,6 @@
         "includes": {
             "title": "<em>De la pantalla</em> al trabajo diario."
         },
-        "screens": {
-            "title": "<em>Una idea</em> por pantalla."
-        },
         "items": {
             "argos-suite": {
                 "name": "Argos Suite",
@@ -157,12 +152,6 @@
                         "description": "Cada negocio activa solo lo que usa. Una peluquería no ve las pantallas de la clínica."
                     }
                 ],
-                "shots": {
-                    "panel": "Panel general",
-                    "guarderia": "Guardería",
-                    "veterinaria": "Veterinaria",
-                    "finanzas": "Finanzas"
-                },
                 "highlights": [
                     {
                         "value": "3",
@@ -211,12 +200,6 @@
                         "description": "Compras paquetes pequeños de créditos y pagas solo por lo que generas."
                     }
                 ],
-                "shots": {
-                    "crear": "Crear anuncio",
-                    "inicio": "Inicio",
-                    "director": "Director creativo",
-                    "calendario": "Calendario comercial"
-                },
                 "highlights": [
                     {
                         "value": "3",
@@ -265,12 +248,6 @@
                         "description": "Licencia MIT en GitHub. Los idiomas nuevos y las correcciones vienen de quienes la usan."
                     }
                 ],
-                "shots": {
-                    "antes-despues": "Antes y después",
-                    "fuentes": "Primero las fuentes",
-                    "modos": "Dos modos",
-                    "abierto": "Código abierto"
-                },
                 "highlights": [
                     {
                         "value": "187",
