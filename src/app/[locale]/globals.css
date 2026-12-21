@@ -70,6 +70,8 @@
     --font-editorial: var(--font-imbue), Georgia, serif;
     --font-grotesk: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
     --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-label: var(--font-plex-mono), ui-monospace, monospace;
+    --font-label: var(--font-plex-mono), ui-monospace, monospace;
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -131,7 +133,6 @@
      place it. At rest every poster shows its finished state. */
   --animate-orbit: orbit 40s linear infinite;
   --animate-orbit-counter: orbit 40s linear infinite reverse;
-  --animate-drift: drift 16s ease-in-out infinite alternate;
   --animate-strip: strip 28s linear infinite;
   --animate-caret: caret 1.1s steps(1) infinite;
   --animate-progress: progress 6s linear infinite;
@@ -140,9 +141,6 @@
 
   @keyframes orbit {
     to { rotate: 360deg; }
-  }
-  @keyframes drift {
-    to { translate: 8cqw 5cqw; scale: 1.15; }
   }
   @keyframes strip {
     to { translate: -50% 0; }
@@ -180,6 +178,27 @@
 @media (prefers-reduced-motion: reduce) {
   [data-reveal="hidden"] {
     transform: none;
+  }
+}
+
+/* Machine mode's boot screen (MachineView's Boot): lines pop in, the screen goes at 1.3s. */
+@keyframes boot-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes boot-hide { to { visibility: hidden; } }
+@keyframes boot-blink { 50% { opacity: 0; } }
+.boot { animation: boot-hide 0s 1300ms forwards; }
+.boot-line { animation: boot-show 0s both; }
+.boot-cursor { animation: boot-blink 0.5s steps(1) infinite; }
+
+/* The product shot's morph from a list into its page (ViewTransition share="product-shot"). */
+::view-transition-group(.product-shot) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

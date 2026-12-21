@@ -16,6 +16,7 @@ const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]"
  * opens that product's poster from its centre; at rest the stage shows the
  * first one, so the field is never empty. On touch, or on a narrow screen,
  * each poster sits under its row. The last row is the piece still to come.
+ * Each row carries its inventory code.
  */
 export function ProductIndex() {
   const t = useTranslations("Products")
@@ -65,13 +66,13 @@ export function ProductIndex() {
             return (
               <li key={product.slug} data-reveal data-active={active === i || undefined} className="transition-colors duration-300 pointer-fine:data-active:text-[#0a0a0b]" onMouseEnter={enter(i)} onFocus={enter(i)}>
                 <Link href={`/products/${product.slug}`} className={`group/row flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
-                  <span className="flex items-baseline gap-4 text-[15px] tracking-wide opacity-60">
-                    <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-label flex items-baseline gap-4 text-[clamp(13px,1vw,15px)] opacity-60">
+                    <span className="whitespace-nowrap">{product.code}</span>
                     <span>
                       {t(`items.${product.slug}.category`)} · {product.year}
                     </span>
                   </span>
-                  <span className="font-editorial flex items-center gap-[0.3em] text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold">
+                  <span className="font-label flex items-center gap-[0.3em] text-[clamp(32px,4.6vw,80px)] leading-none font-medium">
                     <ProductLogo product={product} className="size-[0.7em] transition-transform duration-500 ease-out group-hover/row:scale-110 group-hover/row:-rotate-6" />
                     {name}
                     <span aria-hidden="true" className="ml-auto text-[0.4em] opacity-0 transition-[opacity,translate] duration-300 group-hover/row:translate-x-2 group-hover/row:opacity-100 group-focus-visible/row:opacity-100">
@@ -92,8 +93,9 @@ export function ProductIndex() {
             onMouseEnter={enter(products.length)}
           >
             <p className={`flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
-              <span className="text-[15px] tracking-wide tabular-nums opacity-60">{String(products.length + 1).padStart(2, "0")}</span>
-              <span className="font-editorial text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
+              {/* shortcut: assumes codes run ONI-001, ONI-002… in order; give it real data if they ever skip. */}
+              <span className="font-label text-[clamp(13px,1vw,15px)] opacity-60">ONI-{String(products.length + 1).padStart(3, "0")}</span>
+              <span className="font-label text-[clamp(32px,4.6vw,80px)] leading-none font-medium [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
             </p>
           </li>
         </ul>

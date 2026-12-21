@@ -3,6 +3,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
  
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // React's <ViewTransition>: the product card on /products morphs into its page.
+  experimental: { viewTransition: true },
 
   // Pages removed in the 2026 redesign; keeps indexed links from 404ing.
   async redirects() {

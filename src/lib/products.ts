@@ -1,13 +1,16 @@
 // Copy lives in messages/*.json under Products.items.<slug>
 // and each product's logo in public/products/<dir>/logo.svg.
-// `year` goes on the product's Cedula, after its category. `accent` is the product's own brand
-// colour, used for the glow behind its logo. `links` lists where people can use or read it:
+// `year` goes on the product's Cedula, after its category. `accent` is the product's spot ink
+// (the one its poster is printed in), used for the glow behind its logo. `links` lists where people can use or read it:
 // `site` is the product's web app, `store` its store listing, `github` its public repo
-// (only for open-source products).
+// (only for open-source products). `code` is its inventory number and `stack` the line
+// over its poster on /products: data, not copy, so not translated.
 export type ProductLinks = { site?: string; store?: string; github?: string }
 
 export type Product = {
   slug: string
+  code: string
+  stack: string
   dir: string
   year: number
   accent: string
@@ -18,6 +21,8 @@ export type Product = {
 export const products: readonly Product[] = [
   {
     slug: "argos-suite",
+    code: "ONI-001",
+    stack: "React · Node · PostgreSQL",
     dir: "argos",
     year: 2026,
     accent: "#ea580c",
@@ -25,16 +30,20 @@ export const products: readonly Product[] = [
   },
   {
     slug: "oniric",
+    code: "ONI-002",
+    stack: "Next.js · Supabase · PostgreSQL",
     dir: "oniric",
     year: 2026,
-    accent: "#d946ef",
+    accent: "#765ba7",
     links: { site: "https://oniric.oniriasolutions.com" },
   },
   {
     slug: "no-aio",
+    code: "ONI-003",
+    stack: "JavaScript · Chrome MV3",
     dir: "no-aio",
     year: 2026,
-    accent: "#8b5cf6",
+    accent: "#F43F5E",
     openSource: true,
     links: {
       store: "https://chromewebstore.google.com/detail/kpjhhjiilfbfcceniodmogmjilefeeai",

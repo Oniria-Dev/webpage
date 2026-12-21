@@ -34,12 +34,12 @@ export default function ProductsPage() {
         </div>
         {/* The room's index: a jump to each piece, with its mark. */}
         <ol role="list" className="flex flex-col self-end border-t border-current/15 md:col-span-4 md:col-start-9">
-          {products.map((product, i) => (
+          {products.map((product) => (
             <li key={product.slug} className="border-b border-current/15">
               <a href={`#${product.slug}`} className="group flex items-center gap-4 py-4 text-[clamp(18px,1.5vw,22px)]">
-                <span className="w-8 text-[15px] tabular-nums opacity-60">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-label text-[13px] whitespace-nowrap opacity-60">{product.code}</span>
                 <ProductLogo product={product} className="size-8" />
-                <span className="font-editorial text-[1.4em] leading-none font-bold">{t(`items.${product.slug}.name`)}</span>
+                <span className="font-label text-[1.2em] leading-none font-medium">{t(`items.${product.slug}.name`)}</span>
                 <span aria-hidden="true" className="ml-auto transition-transform group-hover:translate-y-1">↓</span>
               </a>
             </li>
