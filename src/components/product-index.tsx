@@ -16,6 +16,7 @@ const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]"
  * opens that product's poster from its centre; at rest the stage shows the
  * first one, so the field is never empty. On touch, or on a narrow screen,
  * each poster sits under its row. The last row is the piece still to come.
+ * Each row carries its inventory code; a label follows the pointer over a product.
  */
 export function ProductIndex() {
   const t = useTranslations("Products")
@@ -34,8 +35,11 @@ export function ProductIndex() {
     stage.current?.style.setProperty("--y", "0px")
   }
   // The poster drifts up to 10px toward the pointer; the CSS transition smooths it.
+  // The label sits at the pointer itself (--cx, --cy).
   const drift = (e: React.MouseEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty("--cx", `${e.clientX - box.left}px`)
+    e.currentTarget.style.setProperty("--cy", `${e.clientY - box.top}px`)
     stage.current?.style.setProperty("--x", `${((e.clientX - box.left) / box.width - 0.5) * 20}px`)
     stage.current?.style.setProperty("--y", `${((e.clientY - box.top) / box.height - 0.5) * 20}px`)
   }
@@ -65,16 +69,16 @@ export function ProductIndex() {
             return (
               <li key={product.slug} data-reveal data-active={active === i || undefined} className="transition-colors duration-300 pointer-fine:data-active:text-[#0a0a0b]" onMouseEnter={enter(i)} onFocus={enter(i)}>
                 <Link href={`/products/${product.slug}`} className={`group/row flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
-                  <span className="flex items-baseline gap-4 text-[15px] tracking-wide opacity-60">
-                    <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-label flex items-baseline gap-4 text-[clamp(13px,1vw,15px)] opacity-60">
+                    <span className="whitespace-nowrap">{product.code}</span>
                     <span>
                       {t(`items.${product.slug}.category`)} · {product.year}
                     </span>
                   </span>
-                  <span className="font-editorial flex items-center gap-[0.3em] text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold">
+                  <span className="flex items-center gap-[0.3em] text-[clamp(40px,6vw,104px)] leading-[0.95] font-bold tracking-[-0.04em]">
                     <ProductLogo product={product} className="size-[0.7em] transition-transform duration-500 ease-out group-hover/row:scale-110 group-hover/row:-rotate-6" />
                     {name}
-                    <span aria-hidden="true" className="ml-auto text-[0.4em] opacity-0 transition-[opacity,translate] duration-300 group-hover/row:translate-x-2 group-hover/row:opacity-100 group-focus-visible/row:opacity-100">
+                    <span aria-hidden="true" className="ml-auto text-[0.4em] opacity-0 transition-opacity duration-300 group-focus-visible/row:opacity-100">
                       →
                     </span>
                   </span>
@@ -92,12 +96,22 @@ export function ProductIndex() {
             onMouseEnter={enter(products.length)}
           >
             <p className={`flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
-              <span className="text-[15px] tracking-wide tabular-nums opacity-60">{String(products.length + 1).padStart(2, "0")}</span>
-              <span className="font-editorial text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
+              {/* shortcut: assumes codes run ONI-001, ONI-002… in order; give it real data if they ever skip. */}
+              <span className="font-label text-[clamp(13px,1vw,15px)] opacity-60">ONI-{String(products.length + 1).padStart(3, "0")}</span>
+              <span className="text-[clamp(40px,6vw,104px)] leading-[0.95] font-bold tracking-[-0.04em] [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
             </p>
           </li>
         </ul>
       </div>
+
+      {/* White, inverted by difference: white on the black field, black on the white bar. */}
+      <span
+        aria-hidden="true"
+        data-active={(active !== null && active < products.length) || undefined}
+        className="font-label pointer-events-none absolute top-0 left-0 z-20 hidden translate-x-[calc(var(--cx,0px)+18px)] translate-y-[calc(var(--cy,0px)+18px)] bg-white px-2 py-1 text-[13px] text-[#0a0a0b] opacity-0 mix-blend-difference transition-opacity duration-200 data-active:opacity-100 pointer-fine:md:block"
+      >
+        {t("cursor")}
+      </span>
 
       {/* The stage: sticky beside the list while it scrolls past. */}
       <div aria-hidden="true" className="hidden pr-[calc(clamp(4px,1.5vw,16px)+24px)] pointer-fine:md:col-span-5 pointer-fine:md:block">
