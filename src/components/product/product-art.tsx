@@ -29,21 +29,6 @@ export function ProductArt({ product, className }: { product: Product; className
   )
 }
 
-/** The piece still to come: an empty plinth with the logo's red dot. */
-export function NextArt({ className }: { className?: string }) {
-  const t = useTranslations("Products.art")
-  return (
-    <div role="img" aria-label={t("next")} className={cn(frame, "bg-[#0a0a0b]", className)}>
-      <div aria-hidden="true" className="absolute inset-[3cqw] grid place-items-center border border-dashed border-white/25">
-        <span className="relative grid size-[6cqw] place-items-center">
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#ED1C24]/60" />
-          <span className="size-[2.4cqw] rounded-full bg-[#ED1C24]" />
-        </span>
-      </div>
-    </div>
-  )
-}
-
 /* ── Argos Suite ─────────────────────────────────────────────────────────────
    Orange field with a Swiss grid. The client and pet record sits at the
    centre of an orbit; the three kinds of business circle it. */
