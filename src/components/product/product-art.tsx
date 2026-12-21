@@ -114,8 +114,8 @@ function OniricArt({ t }: ArtProps) {
   return (
     <div className="absolute inset-0 bg-[#ebe9e1] text-[#0a0a0b]">
       {/* Two flat discs of the spot ink, one overprinting the other. */}
-      <div className="absolute top-[-12cqw] left-[-8cqw] size-[40cqw] rounded-full bg-[#7c3aed]/20" />
-      <div className="absolute top-[-4cqw] left-[56cqw] size-[48cqw] rounded-full border-[0.25cqw] border-[#7c3aed]" />
+      <div className="absolute top-[-12cqw] left-[-8cqw] size-[40cqw] rounded-full bg-[#765ba7]/20" />
+      <div className="absolute top-[-4cqw] left-[56cqw] size-[48cqw] rounded-full border-[0.25cqw] border-[#765ba7]" />
 
       {/* Film strip, tilted, running right to left: blank frames and violet ones. */}
       <div className="absolute top-[30cqw] left-[-10cqw] w-[130cqw] -rotate-6 overflow-hidden bg-[#0a0a0b] py-[1.6cqw]">
@@ -123,7 +123,7 @@ function OniricArt({ t }: ArtProps) {
         <div className={cn(holes, "bottom-[0.4cqw]")} />
         <div className="animate-strip flex w-max gap-[1.2cqw]">
           {[...Array(20)].map((_, i) => (
-            <div key={i} className={cn("aspect-video w-[15cqw] shrink-0", i % 2 ? "bg-[#ebe9e1]" : "bg-[#7c3aed]")} />
+            <div key={i} className={cn("aspect-video w-[15cqw] shrink-0", i % 2 ? "bg-[#ebe9e1]" : "bg-[#765ba7]")} />
           ))}
         </div>
       </div>
@@ -131,7 +131,7 @@ function OniricArt({ t }: ArtProps) {
       {/* The prompt and the three steps. */}
       <div className="absolute top-[6cqw] left-[5cqw] flex max-w-[48cqw] flex-col gap-[1.8cqw]">
         <p className="flex w-fit items-center gap-[1cqw] rounded-full border-[0.18cqw] border-[#0a0a0b] bg-[#ebe9e1] px-[2cqw] py-[1.1cqw] text-[1.7cqw]">
-          <span className="text-[#7c3aed]">✦</span>
+          <span className="text-[#765ba7]">✦</span>
           {t("oniric.prompt")}
           <span className="animate-caret h-[2cqw] w-[0.18cqw] bg-[#0a0a0b]" />
         </p>
@@ -148,10 +148,10 @@ function OniricArt({ t }: ArtProps) {
         </ol>
       </div>
 
-      <p className="font-editorial absolute bottom-[-4.5cqw] left-[3cqw] text-[23cqw] leading-none font-bold text-[#7c3aed]">Oniric</p>
+      <p className="font-editorial absolute bottom-[-4.5cqw] left-[3cqw] text-[23cqw] leading-none font-bold text-[#765ba7]">Oniric</p>
 
       {/* The finished ad, upright like a phone story, with the logo's ring and spark. */}
-      <div className="absolute top-[5cqw] left-[67cqw] aspect-[9/16] w-[22cqw] rotate-3 overflow-hidden rounded-[2.2cqw] border-[0.25cqw] border-[#0a0a0b] bg-[#7c3aed] text-[#ebe9e1]">
+      <div className="absolute top-[5cqw] left-[67cqw] aspect-[9/16] w-[22cqw] rotate-3 overflow-hidden rounded-[2.2cqw] border-[0.25cqw] border-[#0a0a0b] bg-[#765ba7] text-[#ebe9e1]">
         <span className="absolute top-[1.6cqw] left-[1.6cqw] rounded-full bg-[#0a0a0b] px-[1cqw] py-[0.35cqw] text-[1cqw] font-semibold tracking-[0.08em] uppercase">{t("oniric.ad")}</span>
         <svg viewBox="4 3 18 17" className="animate-logo-float absolute top-[11cqw] left-1/2 size-[8cqw] -translate-x-1/2">
           <circle cx="11" cy="13" r="6" fill="none" stroke="currentColor" strokeWidth="2.6" />

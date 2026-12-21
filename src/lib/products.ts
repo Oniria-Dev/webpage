@@ -34,7 +34,7 @@ export const products: readonly Product[] = [
     stack: "Next.js · Supabase · PostgreSQL",
     dir: "oniric",
     year: 2026,
-    accent: "#7c3aed",
+    accent: "#765ba7",
     links: { site: "https://oniric.oniriasolutions.com" },
   },
   {
