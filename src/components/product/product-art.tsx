@@ -172,7 +172,7 @@ function OniricArt({ t }: ArtProps) {
 /* ── No AIO ──────────────────────────────────────────────────────────────────
    Spot ink: rose. A results page where the AI block is struck through and
    folds away, and the plain results rise into its place. */
-function NoAioArt({ t }: ArtProps) {
+function NoAioArt({ t, product }: ArtProps) {
   const tabs = t.raw("no-aio.tabs") as string[]
   const result = (w: string) => (
     <div className="flex flex-col gap-[0.7cqw]">
@@ -231,14 +231,7 @@ function NoAioArt({ t }: ArtProps) {
         </div>
       </div>
 
-      {/* The extension's logo in the two inks: the magnifier, its spark struck through. */}
-      <svg viewBox="0 0 128 128" className="animate-logo-float absolute top-[7cqw] left-[68cqw] size-[22cqw] rotate-6">
-        <rect width="128" height="128" rx="30" fill="#0a0a0b" />
-        <circle cx="56" cy="56" r="27" fill="none" stroke="#ebe9e1" strokeWidth="10" />
-        <line x1="76" y1="76" x2="100" y2="100" stroke="#ebe9e1" strokeWidth="13" strokeLinecap="round" />
-        <path d="M56 41 C58 50 62 54 71 56 C62 58 58 62 56 71 C54 62 50 58 41 56 C50 54 54 50 56 41Z" fill="#ebe9e1" />
-        <line x1="41" y1="71" x2="71" y2="41" stroke="#F43F5E" strokeWidth="6" strokeLinecap="round" />
-      </svg>
+      <Image src={`/products/${product.dir}/logo.svg`} alt="" width={160} height={160} unoptimized className="animate-logo-float absolute top-[7cqw] left-[68cqw] size-[22cqw] rotate-6" />
       <p className="font-editorial absolute right-[4cqw] bottom-[3.5cqw] text-[12cqw] leading-none font-bold text-[#F43F5E]">No AIO</p>
     </div>
   )
