@@ -28,7 +28,7 @@ function Banner() {
   return (
     <div aria-hidden="true" className="flex gap-[1ch] font-mono text-[clamp(9px,1.6vw,18px)] leading-none">
       {Array.from("ONIRIA").map((ch, i) => (
-        <pre key={i} className={ch === "O" ? "text-[#ED1C24]" : undefined}>
+        <pre key={i} className={ch === "O" ? "text-[#E9A06A]" : undefined}>
           {GLYPHS[ch].join("\n")}
         </pre>
       ))}

@@ -67,7 +67,7 @@ export default function LandingPage() {
               centred, so its scale is max(width/1080, height/607) and a point
               (x, y) in the 1080×607 file sits at 50% + (x - 540, y - 303.5) × scale. */}
           {/* On a phone the stern is off-screen, so the label stops 16px short
-              of the edge; 24px there keeps white on #ED1C24 legible (3:1, large text). */}
+              of the edge; 24px there keeps white on Cobre legible. */}
           <Cedula
             as="figcaption"
             className="absolute -translate-x-full text-[24px] whitespace-nowrap md:text-[clamp(15px,1.2vw,19px)]"
@@ -89,7 +89,7 @@ export default function LandingPage() {
       <div className="relative z-10 -translate-y-[1lh] px-[calc(clamp(4px,1.5vw,16px)+24px)] text-[clamp(44px,6.4vw,112px)] leading-[0.98]">
         <ScrambleTitle
           text={t("title")}
-          className="font-editorial bg-[linear-gradient(to_bottom,#ED1C24_1lh,#0a0a0b_1lh)] bg-clip-text font-bold tracking-normal text-transparent"
+          className="font-editorial bg-[linear-gradient(to_bottom,#A65C24_1lh,#0a0a0b_1lh)] bg-clip-text font-bold tracking-normal text-transparent"
         />
       </div>
       {/* The title leaves one of its lines (~0.98 × 6.4vw) as white space; this

@@ -13,8 +13,8 @@ type CedulaProps = {
 
 export function Cedula({ as: Tag = "p", className, style, ...content }: CedulaProps) {
   return (
-    // White on #ED1C24 is 4.4:1, so the text must read as large (24px, or 18.5px bold).
-    <Tag className={cn("font-editorial w-fit bg-[#ED1C24] px-2.5 py-1 leading-tight text-white", className)} style={style}>
+    // White on Cobre #A65C24 is 5:1.
+    <Tag className={cn("font-editorial w-fit bg-[#A65C24] px-2.5 py-1 leading-tight text-white", className)} style={style}>
       {"children" in content ? (
         content.children
       ) : (

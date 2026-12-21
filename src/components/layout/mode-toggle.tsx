@@ -6,11 +6,11 @@ import { cn } from "@/src/lib/utils"
 
 export type Mode = "human" | "machine"
 
-// MS Paint red, the same red as the logo's dot.
-const SELECTED = "#ED1C24"
+// Cobre claro, the brand accent on dark fields.
+const SELECTED = "#E9A06A"
 const IDLE = "rgb(255 255 255 / 0.45)"
 
-/** human / machine switch. Each click flips the mode; the selected side is red.
+/** human / machine switch. Each click flips the mode; the selected side is Cobre.
     The mode is mirrored to `<html data-mode>` so any part of the page can
     restyle off it. */
 export function ModeToggle({ className }: { className?: string }) {

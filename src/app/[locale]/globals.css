@@ -37,8 +37,8 @@
     --input: #e4e4e7;
     --ring: #0a0a0b;
     --radius: 0.625rem;
-    /* The one accent: the logo's red, on light and dark. Never above 5% of a page. */
-    --dot: #ED1C24;
+    /* The one accent: Cobre, from the brand manual (section 03). Never above 5% of a page. */
+    --dot: #A65C24;
 }
 
 /* Also set on single sections (hero, footer) that are always the Negro field. */
