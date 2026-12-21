@@ -6,6 +6,7 @@ import { ProductHighlights, type Highlight } from "@/src/components/product/prod
 import { ProductLinks } from "@/src/components/product/product-links"
 import { ProductLogo } from "@/src/components/product/product-logo"
 import { ProductArt } from "@/src/components/product/product-art"
+import { RoomCounter } from "@/src/components/room-counter"
 import { Link } from "@/src/i18n/navigation"
 import { products, type Product } from "@/src/lib/products"
 import { cn } from "@/src/lib/utils"
@@ -13,21 +14,40 @@ import { cn } from "@/src/lib/utils"
 const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]"
 const label = "font-label text-[clamp(13px,1vw,15px)] leading-snug"
 
-// One product as a spread: its code and stack, its logo and name with the pitch
-// beside it, where to use it, three figures, then its poster as a catalogue card,
-// hung left or right in turn, with code, name and category under it.
-function Piece({ product, index }: { product: Product; index: number }) {
+// One product as an object on show, after Teenage Engineering: its poster full
+// bleed (a 16:10 screen on a desktop) with only its code, name and category in
+// small type under it; then its stack, name and pitch, where to use it, three figures.
+function Piece({ product }: { product: Product }) {
   const t = useTranslations("Products")
   const item = `items.${product.slug}` as const
   const name = t(`${item}.name`)
 
   return (
-    <article id={product.slug} aria-labelledby={`${product.slug}-name`} className="flex scroll-mt-8 flex-col gap-[clamp(40px,5vw,72px)]">
+    <article id={product.slug} aria-labelledby={`${product.slug}-name`} className="flex scroll-mt-0 flex-col gap-[clamp(40px,5vw,72px)]">
+      <figure>
+        <Link href={`/products/${product.slug}`} aria-label={`${t("view")}: ${name}`} className="group block overflow-hidden transition-opacity active:opacity-80">
+          <ViewTransition name={`shot-${product.slug}`} default="none" share="product-shot">
+            <div data-reveal>
+              <ProductArt product={product} className="transition-transform duration-700 ease-out group-hover:scale-[1.01] motion-reduce:transition-none" />
+            </div>
+          </ViewTransition>
+        </Link>
+        <figcaption className={cn(label, "mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1", gutter)}>
+          <span className="flex items-baseline gap-4">
+            <span className="whitespace-nowrap">{product.code}</span>
+            <span>{name}</span>
+          </span>
+          <span className="text-[#5e5e63]">
+            {t(`${item}.category`)}, {product.year}
+          </span>
+        </figcaption>
+      </figure>
+
       <div className={`grid gap-y-8 md:grid-cols-12 md:gap-x-8 ${gutter}`}>
         <div className="md:col-span-7">
-          <p data-reveal className={cn(label, "flex flex-wrap items-baseline gap-x-4 text-[#5e5e63]")}>
-            <span className="whitespace-nowrap text-[#0a0a0b]">{product.code}</span>
-            <span>{product.stack} — Quito, Ecuador</span>
+          {/* The code is already on the poster's label, just above. */}
+          <p data-reveal className={cn(label, "text-[#5e5e63]")}>
+            {product.stack} — Quito, Ecuador
           </p>
           <h2 id={`${product.slug}-name`} data-reveal className="mt-6 flex items-center gap-[0.3em] text-[clamp(48px,7vw,128px)] leading-[0.95] font-bold tracking-[-0.04em]">
             <ProductLogo product={product} className="size-[0.8em]" />
@@ -52,38 +72,18 @@ function Piece({ product, index }: { product: Product; index: number }) {
 
       <ProductHighlights items={t.raw(`${item}.highlights`) as Highlight[]} className={gutter} />
 
-      {/* The poster as a catalogue card: hung left or right in turn, leaving empty columns. */}
-      <figure className={`grid md:grid-cols-12 md:gap-x-8 ${gutter}`}>
-        <div className={index % 2 ? "md:col-span-8 md:col-start-5" : "md:col-span-8"}>
-          <Link href={`/products/${product.slug}`} aria-label={`${t("view")}: ${name}`} className="group block overflow-hidden transition-opacity active:opacity-80">
-            <ViewTransition name={`shot-${product.slug}`} default="none" share="product-shot">
-              <div data-reveal>
-                <ProductArt product={product} className="transition-transform duration-700 ease-out group-hover:scale-[1.015] motion-reduce:transition-none" />
-              </div>
-            </ViewTransition>
-          </Link>
-          <figcaption data-reveal className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <span className="flex items-baseline gap-4">
-              <span className={cn(label, "whitespace-nowrap")}>{product.code}</span>
-              <span className="text-[clamp(26px,2.6vw,44px)] leading-none font-bold tracking-[-0.03em]">{name}</span>
-            </span>
-            <span className={label}>
-              {t(`${item}.category`)}, {product.year}
-            </span>
-          </figcaption>
-        </div>
-      </figure>
     </article>
   )
 }
 
-/** Every product as a spread with its logo, pitch, links and poster. */
+/** Every product as an object on show, then its pitch, links and figures. */
 export function ProductRoom() {
   return (
     <div className="flex flex-col gap-[clamp(120px,14vw,220px)]">
-      {products.map((product, i) => (
-        <Piece key={product.slug} product={product} index={i} />
+      {products.map((product) => (
+        <Piece key={product.slug} product={product} />
       ))}
+      <RoomCounter />
     </div>
   )
 }
