@@ -72,7 +72,7 @@ export function ProductIndex() {
                       {t(`items.${product.slug}.category`)} · {product.year}
                     </span>
                   </span>
-                  <span className="flex items-center gap-[0.3em] text-[clamp(40px,6vw,104px)] leading-[0.95] font-bold tracking-[-0.04em]">
+                  <span className="font-label flex items-center gap-[0.3em] text-[clamp(32px,4.6vw,80px)] leading-none font-medium">
                     <ProductLogo product={product} className="size-[0.7em] transition-transform duration-500 ease-out group-hover/row:scale-110 group-hover/row:-rotate-6" />
                     {name}
                     <span aria-hidden="true" className="ml-auto text-[0.4em] opacity-0 transition-[opacity,translate] duration-300 group-hover/row:translate-x-2 group-hover/row:opacity-100 group-focus-visible/row:opacity-100">
@@ -95,7 +95,7 @@ export function ProductIndex() {
             <p className={`flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
               {/* shortcut: assumes codes run ONI-001, ONI-002… in order; give it real data if they ever skip. */}
               <span className="font-label text-[clamp(13px,1vw,15px)] opacity-60">ONI-{String(products.length + 1).padStart(3, "0")}</span>
-              <span className="text-[clamp(40px,6vw,104px)] leading-[0.95] font-bold tracking-[-0.04em] [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
+              <span className="font-label text-[clamp(32px,4.6vw,80px)] leading-none font-medium [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
             </p>
           </li>
         </ul>

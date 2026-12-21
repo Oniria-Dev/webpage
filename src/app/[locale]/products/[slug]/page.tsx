@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: Props) {
       </figure>
 
       <div className={`${gutter} pt-[clamp(48px,6vw,96px)]`}>
-        <h1 className="flex items-center gap-[0.3em] text-[clamp(44px,6.4vw,112px)] leading-[0.95] font-bold tracking-[-0.04em]">
+        <h1 className="font-label flex items-center gap-[0.3em] text-[clamp(36px,5.2vw,88px)] leading-none font-medium">
           <ProductLogo product={product} className="size-[0.8em]" />
           {name}
         </h1>

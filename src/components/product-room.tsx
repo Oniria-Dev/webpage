@@ -49,7 +49,7 @@ function Piece({ product }: { product: Product }) {
           <p data-reveal className={cn(label, "text-[#5e5e63]")}>
             {product.stack} — Quito, Ecuador
           </p>
-          <h2 id={`${product.slug}-name`} data-reveal className="mt-6 flex items-center gap-[0.3em] text-[clamp(48px,7vw,128px)] leading-[0.95] font-bold tracking-[-0.04em]">
+          <h2 id={`${product.slug}-name`} data-reveal className="font-label mt-6 flex items-center gap-[0.3em] text-[clamp(40px,5.6vw,96px)] leading-none font-medium">
             <ProductLogo product={product} className="size-[0.8em]" />
             {name}
           </h2>
