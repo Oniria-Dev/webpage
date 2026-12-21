@@ -65,10 +65,11 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+    --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
     --font-cli: var(--font-vt323), ui-monospace, monospace;
-    --font-editorial: var(--font-imbue), Georgia, serif;
-    --font-grotesk: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+    --font-editorial: var(--font-instrument-serif), Georgia, serif;
+    --font-grotesk: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
     --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --color-ring: var(--ring);
     --color-input: var(--input);
@@ -107,8 +108,11 @@
 /* Small labels and the 0° signature, in the text face. Interim: each page
    drops them in its own rework ticket. */
 @utility mono-label {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Product motion: the logo's float and the glow behind it, and the posters.
@@ -228,4 +232,16 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Type option B: the serif has one weight, so titles stay regular instead of a
+   synthesised bold. Outside any layer so it wins over the weight utilities. */
+:root {
+  --editorial-scale: 0.95;
+}
+.font-editorial {
+  letter-spacing: -0.015em;
+}
+.font-editorial.font-bold {
+  font-weight: 400;
 }
