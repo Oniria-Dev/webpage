@@ -94,10 +94,10 @@ export default function AboutPage() {
   return (
     <main className="bg-white text-[#0a0a0b]">
       <div className={`${gutter} pt-[clamp(32px,5vw,80px)]`}>
-        <h1 className="font-editorial max-w-[22ch] text-[clamp(36px,6.4vw,112px)] leading-[0.98] font-bold tracking-normal">
+        <h1 className="font-editorial max-w-[22ch] text-[length:calc(var(--editorial-scale,1)*clamp(36px,6.4vw,112px))] leading-[0.98] font-bold tracking-normal">
           {t.rich("title", plain)}
         </h1>
-        <p className="font-editorial mt-8 max-w-[56ch] text-[clamp(24px,2.5vw,36px)] leading-[1.2]">{t("lead")}</p>
+        <p className="font-editorial mt-8 max-w-[56ch] text-[length:calc(var(--editorial-scale,1)*clamp(24px,2.5vw,36px))] leading-[1.2]">{t("lead")}</p>
         {/* Humboldt's Chimborazo, full bleed; a phone keeps the volcano and drops the data columns. */}
         <figure className="-mx-[calc(clamp(4px,1.5vw,16px)+24px)] mt-[clamp(64px,8vw,128px)]">
           <Image
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <ol role="list" className="flex flex-col gap-[clamp(40px,5vw,72px)]">
           {steps.map((step) => (
             <li key={step.title} className="grid gap-3 md:grid-cols-12 md:items-baseline md:gap-x-8">
-              <h3 data-reveal className="font-editorial text-[clamp(56px,9vw,160px)] leading-[0.9] font-bold tracking-normal md:col-span-7">
+              <h3 data-reveal className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(56px,9vw,160px))] leading-[0.9] font-bold tracking-normal md:col-span-7">
                 {step.title}
               </h3>
               <p data-reveal className="max-w-[44ch] text-[clamp(18px,1.5vw,22px)] leading-snug md:col-span-5">

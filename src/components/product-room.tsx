@@ -26,11 +26,11 @@ function Piece({ product, index }: { product: Product; index: number }) {
             <span className="h-px w-10 bg-current opacity-40" />
             <span>{t(`${item}.category`)}</span>
           </p>
-          <h2 id={`${product.slug}-name`} data-reveal className="mt-6 flex items-center gap-[0.3em] font-editorial text-[clamp(48px,7vw,128px)] leading-[0.95] font-bold tracking-normal">
+          <h2 id={`${product.slug}-name`} data-reveal className="mt-6 flex items-center gap-[0.3em] font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(48px,7vw,128px))] leading-[0.95] font-bold tracking-normal">
             <ProductLogo product={product} className="size-[0.8em]" />
             {name}
           </h2>
-          <p data-reveal className="mt-6 max-w-[30ch] font-editorial text-[clamp(24px,2.4vw,36px)] leading-[1.15]">
+          <p data-reveal className="mt-6 max-w-[30ch] font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(24px,2.4vw,36px))] leading-[1.15]">
             {t(`${item}.tagline`)}
           </p>
         </div>

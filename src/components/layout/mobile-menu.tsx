@@ -66,7 +66,7 @@ export function MobileMenu({
         aria-label={label}
         inert={!open}
         className={cn(
-          "font-editorial fixed inset-0 z-50 flex flex-col justify-center gap-2 bg-[#0a0a0b] px-8 text-[44px] leading-[1.05] text-white transition-[opacity,visibility] duration-200",
+          "font-editorial fixed inset-0 z-50 flex flex-col justify-center gap-2 bg-[#0a0a0b] px-8 text-[length:calc(var(--editorial-scale,1)*44px)] leading-[1.05] text-white transition-[opacity,visibility] duration-200",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >

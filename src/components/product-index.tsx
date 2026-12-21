@@ -71,7 +71,7 @@ export function ProductIndex() {
                       {t(`items.${product.slug}.category`)} · {product.year}
                     </span>
                   </span>
-                  <span className="font-editorial flex items-center gap-[0.3em] text-[clamp(40px,6vw,104px)] leading-[0.98] font-bold">
+                  <span className="font-editorial flex items-center gap-[0.3em] text-[length:calc(var(--editorial-scale,1)*clamp(40px,6vw,104px))] leading-[0.98] font-bold">
                     <ProductLogo product={product} className="size-[0.7em] transition-transform duration-500 ease-out group-hover/row:scale-110 group-hover/row:-rotate-6" />
                     {name}
                     <span aria-hidden="true" className="ml-auto text-[0.4em] opacity-0 transition-[opacity,translate] duration-300 group-hover/row:translate-x-2 group-hover/row:opacity-100 group-focus-visible/row:opacity-100">

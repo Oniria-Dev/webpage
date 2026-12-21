@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
       </figure>
 
       <div className={`${gutter} pt-[clamp(48px,6vw,96px)]`}>
-        <h1 className="font-editorial flex items-center gap-[0.3em] text-[clamp(44px,6.4vw,112px)] leading-[0.98] font-bold tracking-normal">
+        <h1 className="font-editorial flex items-center gap-[0.3em] text-[length:calc(var(--editorial-scale,1)*clamp(44px,6.4vw,112px))] leading-[0.98] font-bold tracking-normal">
           <ProductLogo product={product} className="size-[0.8em]" />
           {name}
         </h1>
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
       {/* Who it is for and what it solves, as two statements. */}
       <div className={`${gutter} grid gap-[clamp(32px,4vw,64px)] pt-[clamp(120px,14vw,220px)] md:grid-cols-2`}>
         {(["forWhom", "solves"] as const).map((key) => (
-          <p key={key} data-reveal className="font-editorial text-[clamp(24px,2.4vw,36px)] leading-[1.15]">
+          <p key={key} data-reveal className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(24px,2.4vw,36px))] leading-[1.15]">
             {t(`${item}.${key}`)}
           </p>
         ))}
