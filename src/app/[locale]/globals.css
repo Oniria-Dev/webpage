@@ -70,6 +70,7 @@
     --font-editorial: var(--font-imbue), Georgia, serif;
     --font-grotesk: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
     --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-label: var(--font-plex-mono), ui-monospace, monospace;
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -182,6 +183,14 @@
     transform: none;
   }
 }
+
+/* Machine mode's boot screen (MachineView's Boot): lines pop in, the screen goes at 1.3s. */
+@keyframes boot-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes boot-hide { to { visibility: hidden; } }
+@keyframes boot-blink { 50% { opacity: 0; } }
+.boot { animation: boot-hide 0s 1300ms forwards; }
+.boot-line { animation: boot-show 0s both; }
+.boot-cursor { animation: boot-blink 0.5s steps(1) infinite; }
 
 @layer base {
   * {

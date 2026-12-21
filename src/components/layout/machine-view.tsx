@@ -58,6 +58,22 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
+/** The boot screen over the machine view. Pure CSS: the view goes from
+    display:none to block on every switch, which restarts its animations.
+    Each line shows at its own delay, then the screen goes. */
+function Boot({ lines }: { lines: string[] }) {
+  return (
+    <div aria-hidden="true" className="boot fixed inset-0 z-50 bg-white px-[clamp(16px,4vw,48px)] pt-[clamp(24px,5vw,56px)] motion-reduce:hidden">
+      {lines.map((line, i) => (
+        <p key={line} className="boot-line" style={{ animationDelay: `${120 + i * 170}ms` }}>
+          {line}
+          {i === lines.length - 1 && <span className="boot-cursor">█</span>}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 export function MachineView() {
   const m = useTranslations("Machine")
   const nav = useTranslations("Navigation")
@@ -80,6 +96,7 @@ export function MachineView() {
   return (
     <div className="font-cli hidden min-h-dvh bg-white px-[clamp(16px,4vw,48px)] pt-[clamp(24px,5vw,56px)] pb-32 text-[clamp(17px,1.5vw,21px)] leading-[1.35] text-[#0a0a0b] uppercase machine:block">
       <h1 className="sr-only">Oniria</h1>
+      <Boot lines={m.raw("boot") as string[]} />
       <Banner />
 
       <nav className="mt-8 flex flex-wrap gap-x-5 gap-y-1">

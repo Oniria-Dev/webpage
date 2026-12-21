@@ -403,6 +403,7 @@
         ]
     },
     "Machine": {
+        "boot": ["ONIRIA BIOS v2026 · QUITO, 0°", "CHECKING MEMORY ........... OK", "LOADING INDEX ............. OK", "UNPLUGGING HUMAN .......... OK", "MACHINE MODE READY"],
         "index": "Oniria :: machine-readable index",
         "note": "# Plain-text mirror of Oniria, for AI agents, crawlers and humans who prefer it raw.",
         "home": "Home",
