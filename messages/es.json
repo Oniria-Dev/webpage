@@ -105,7 +105,6 @@
         }
     },
     "Products": {
-        "cursor": "Ver pieza →",
         "Metadata": {
             "title": "Productos",
             "description": "Argos Suite, Oniric y No AIO: los productos que Oniria diseña, lanza y opera."
