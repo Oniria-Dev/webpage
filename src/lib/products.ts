@@ -1,6 +1,6 @@
 // Copy lives in messages/*.json under Products.items.<slug>
 // and each product's logo in public/products/<dir>/logo.svg.
-// `year` goes on the product's Cedula, after its category. `accent` is the product's spot ink
+// `year` goes in the caption under its poster, after its category. `accent` is the product's spot ink
 // (the one its poster is printed in), used for the glow behind its logo. `links` lists where people can use or read it:
 // `site` is the product's web app, `store` its store listing, `github` its public repo
 // (only for open-source products). `code` is its inventory number and `stack` the line
