@@ -7,7 +7,7 @@ import { SiteHeader } from '@/src/components/layout/site-header';
 import Footer from '@/src/components/layout/footer';
 import { MachineView } from '@/src/components/layout/machine-view';
 import { ModeToggle } from '@/src/components/layout/mode-toggle';
-import { Imbue, Inter_Tight, VT323 } from "next/font/google"
+import { Geist, Geist_Mono, VT323 } from "next/font/google"
 import { ThemeProvider } from "../../components/theme-provider"
 import { cn } from "../../lib/utils";
 
@@ -18,20 +18,16 @@ const fontCli = VT323({
   variable: "--font-vt323",
 })
 
-// Condensed display serif with a real bold: 700 for titles, 400 for display
-// text. Variable on weight and optical size, so big sizes draw the display cut.
-const fontSerif = Imbue({
+// Type option A, from the brand manual (section 04): Geist everywhere, titles
+// in Medium and SemiBold with tight tracking, Geist Mono for labels and data.
+const fontGeist = Geist({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-imbue",
+  variable: "--font-geist",
 })
 
-// The site's text face. Neutral tight grotesk standing in for the Teenage
-// Engineering bag lettering, whose actual face isn't public.
-const fontGrotesk = Inter_Tight({
+const fontGeistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter-tight",
+  variable: "--font-geist-mono",
 })
 
 type Props = {
@@ -72,7 +68,7 @@ export default async function LocaleLayout({children, params}: Props) {
   }
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontSerif.variable, fontGrotesk.variable)} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontGeist.variable, fontGeistMono.variable)} suppressHydrationWarning>
       <body>
         <ThemeProvider forcedTheme="light">
             <NextIntlClientProvider>
