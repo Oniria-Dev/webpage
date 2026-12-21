@@ -1,3 +1,5 @@
+/// <reference types="react/canary" />
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
@@ -40,7 +42,10 @@ export default async function ProductPage({ params }: Props) {
   return (
     <main className="bg-white text-[#0a0a0b]">
       <figure>
-        <ProductArt product={product} />
+        {/* The poster on /products morphs into this one (ProductRoom). */}
+        <ViewTransition name={`shot-${product.slug}`} default="none" share="product-shot">
+          <ProductArt product={product} />
+        </ViewTransition>
         <div className={`relative z-10 -mt-8 ${gutter}`}>
           <Cedula
             as="figcaption"

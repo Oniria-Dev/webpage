@@ -192,6 +192,19 @@
 .boot-line { animation: boot-show 0s both; }
 .boot-cursor { animation: boot-blink 0.5s steps(1) infinite; }
 
+/* The product shot's morph from a list into its page (ViewTransition share="product-shot"). */
+::view-transition-group(.product-shot) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
