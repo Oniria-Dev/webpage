@@ -133,7 +133,6 @@
      place it. At rest every poster shows its finished state. */
   --animate-orbit: orbit 40s linear infinite;
   --animate-orbit-counter: orbit 40s linear infinite reverse;
-  --animate-drift: drift 16s ease-in-out infinite alternate;
   --animate-strip: strip 28s linear infinite;
   --animate-caret: caret 1.1s steps(1) infinite;
   --animate-progress: progress 6s linear infinite;
@@ -142,9 +141,6 @@
 
   @keyframes orbit {
     to { rotate: 360deg; }
-  }
-  @keyframes drift {
-    to { translate: 8cqw 5cqw; scale: 1.15; }
   }
   @keyframes strip {
     to { translate: -50% 0; }
