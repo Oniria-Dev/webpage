@@ -87,12 +87,12 @@ export default function PeoplePage() {
                           <span className="block">
                             {t(`works.${slug}.kind`)} · {work.year}
                           </span>
-                          <span className="mt-1 block text-white/70">{t(`works.${slug}.description`)}</span>
-                          <span className="mt-1 block font-mono text-sm text-white/50">{t(`works.${slug}.stack`)}</span>
+                          <span className="mt-1 block text-white/70 group-hover/work:text-[#0a0a0b]/70 group-focus-visible/work:text-[#0a0a0b]/70">{t(`works.${slug}.description`)}</span>
+                          <span className="mt-1 block font-mono text-sm text-white/50 group-hover/work:text-[#0a0a0b]/50 group-focus-visible/work:text-[#0a0a0b]/50">{t(`works.${slug}.stack`)}</span>
                         </span>
                       </>
                     );
-                    const row = `grid grid-cols-12 items-baseline gap-x-6 gap-y-2 py-[clamp(14px,1.6vw,26px)] transition-colors hover:bg-white hover:text-[#0a0a0b] focus-visible:bg-white focus-visible:text-[#0a0a0b] [&:hover_.text-white\\/70]:text-[#0a0a0b]/70 [&:hover_.text-white\\/50]:text-[#0a0a0b]/50 ${gutter}`;
+                    const row = `group/work grid grid-cols-12 items-baseline gap-x-6 gap-y-2 py-[clamp(14px,1.6vw,26px)] transition-colors hover:bg-white hover:text-[#0a0a0b] focus-visible:bg-white focus-visible:text-[#0a0a0b] ${gutter}`;
                     return (
                       <li key={slug} data-reveal className="border-t border-white/15 last:border-b">
                         {external ? (
