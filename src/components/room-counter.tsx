@@ -7,7 +7,7 @@ import { products } from "@/src/lib/products"
 
 /**
  * A black pill, bottom left (the mode toggle's pair), naming the piece on show
- * on /products: "02 / 03 · ONI-002 Oniric". It follows the article crossing the
+ * on /products: "02 / 03 · ONI-002 Oniric Studio". It follows the article crossing the
  * middle of the screen and is gone outside the room. Decorative: the articles
  * already say all of it.
  */

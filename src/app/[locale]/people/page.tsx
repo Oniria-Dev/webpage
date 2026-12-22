@@ -26,7 +26,7 @@ export async function generateMetadata({
   };
 }
 
-// The people behind Oniria, each with a red Cedula for their role and the work
+// The people behind Oniric, each with a red Cedula for their role and the work
 // they have shipped, so a client sees who builds and a recruiter sees each one.
 export default function PeoplePage() {
   const t = useTranslations("People");
@@ -117,7 +117,7 @@ export default function PeoplePage() {
       {/* The close speaks to both readers: a client with a project, a team hiring. */}
       <section className="mt-[clamp(96px,12vw,200px)] bg-[#0a0a0b] text-white">
         <a
-          href="mailto:info@oniriasolutions.com"
+          href="mailto:info@oniric-labs.com"
           className={`group block py-[clamp(96px,12vw,200px)] ${gutter}`}
         >
           <span
@@ -130,7 +130,7 @@ export default function PeoplePage() {
             data-reveal
             className="mt-[clamp(24px,3vw,48px)] block text-[clamp(18px,1.5vw,22px)] underline decoration-1 underline-offset-4 group-hover:no-underline"
           >
-            info@oniriasolutions.com
+            info@oniric-labs.com
           </span>
         </a>
       </section>

@@ -34,7 +34,7 @@ export function SiteHeader() {
         <Link href="/" className="block">
           <HalftoneMark
             source={{ kind: "svg", markup: LOCKUP_MARKUP, viewBox: LOCKUP_VIEWBOX }}
-            label="Oniria"
+            label="Oniric"
             ink={onPhoto ? "#ffffff" : "#0a0a0b"}
             className="w-[clamp(230px,25vw,420px)]"
           />

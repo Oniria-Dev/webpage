@@ -97,7 +97,7 @@ function ArgosPlan({ features }: GridProps) {
   )
 }
 
-/* ── Oniric: a contact sheet ─────────────────────────────────────────────────
+/* ── Oniric Studio: a contact sheet ─────────────────────────────────────────────────
    The poster's film strip, cut and laid out: each feature a frame, paper and
    violet in turn, with the edge print of a negative. A grease pencil boxes
    the pick, and any frame you point at. Frames sit edge to edge, so each row
@@ -196,7 +196,7 @@ function NoAioResults({ product, features }: GridProps) {
 
 const grids: Record<string, (props: GridProps) => ReactNode> = {
   "argos-suite": ArgosPlan,
-  oniric: OniricContactSheet,
+  "oniric-studio": OniricContactSheet,
   "no-aio": NoAioResults,
 }
 

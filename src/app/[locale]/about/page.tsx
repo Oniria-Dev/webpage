@@ -116,7 +116,7 @@ export default function AboutPage() {
       {/* The dreamcatcher: the isotipo in halftone dots and its four parts, each lighting its zone. */}
       <Section title={t.rich("concept.title", plain)} intro={t("concept.body")} className="pt-[clamp(120px,14vw,220px)]">
         <Plate image={khipu} item={archive[1]} source={SOURCES[1]} span="md:col-span-7" sizes="(min-width: 768px) 58vw, 100vw" className={lead} />
-        <Dreamcatcher parts={parts} label="Oniria" />
+        <Dreamcatcher parts={parts} label="Oniric" />
       </Section>
 
       <Section title={home.rich("how.title", plain)} intro={home("how.intro")}>

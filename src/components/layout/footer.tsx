@@ -30,11 +30,11 @@ function Footer() {
             <Link href="/people" className={linkClass}>
               {t("people")}
             </Link>
-            <a href="mailto:info@oniriasolutions.com" className={linkClass}>
-              info@oniriasolutions.com
+            <a href="mailto:info@oniric-labs.com" className={linkClass}>
+              info@oniric-labs.com
             </a>
             <a
-              href="https://www.instagram.com/oniriasolutions"
+              href="https://www.instagram.com/oniriclabs"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}

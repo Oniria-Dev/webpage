@@ -77,7 +77,7 @@ export default function PhilosophyPage() {
 
       <p data-reveal className="mt-[clamp(80px,10vw,160px)]">
         <a
-          href="mailto:info@oniriasolutions.com"
+          href="mailto:info@oniric-labs.com"
           className="font-editorial text-[clamp(28px,3vw,48px)] underline decoration-1 underline-offset-[0.15em] transition-opacity hover:opacity-55 active:opacity-55"
         >
           {t("cta")}

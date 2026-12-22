@@ -24,14 +24,14 @@
     "Home": {
         "Metadata": {
             "title": "Software, automatización e IA para empresas",
-            "description": "Oniria construye software a medida, automatización e inteligencia artificial para empresas que quieren dejar de operar a mano y empezar a crecer."
+            "description": "Oniric construye software a medida, automatización e inteligencia artificial para empresas que quieren dejar de operar a mano y empezar a crecer."
         },
         "hero": {
             "label": "0° · Software · IA · Automatización",
             "title": "<em>Del sueño</em> al sistema.",
-            "lead": "Oniria construye software, automatización e inteligencia artificial para empresas que quieren dejar de operar a mano y empezar a crecer.",
+            "lead": "Oniric construye software, automatización e inteligencia artificial para empresas que quieren dejar de operar a mano y empezar a crecer.",
             "products": "Ver productos",
-            "about": "Conoce a Oniria"
+            "about": "Conoce a Oniric"
         },
         "what": {
             "label": "Qué hacemos",
@@ -89,7 +89,7 @@
             "label": "Origen",
             "title": "<em>Desde el centro del mundo,</em> para todo el mundo.",
             "body": "La línea que cruza nuestro logotipo es el ecuador: la única que da la vuelta completa al planeta y une ambos hemisferios. Nacimos sobre ella, y por eso trabajamos para cualquier mercado.",
-            "link": "Conoce a Oniria"
+            "link": "Conoce a Oniric"
         },
         "Hero": {
             "line1": "La IA es el océano.",
@@ -107,7 +107,7 @@
     "Products": {
         "Metadata": {
             "title": "Productos",
-            "description": "Argos Suite, Oniric y No AIO: los productos que Oniria diseña, lanza y opera."
+            "description": "Argos Suite, Oniric Studio y No AIO: los productos que Oniric diseña, lanza y opera."
         },
         "label": "Productos",
         "title": "<em>Ideas propias,</em> sistemas en marcha.",
@@ -167,13 +167,13 @@
                     }
                 ]
             },
-            "oniric": {
-                "name": "Oniric",
+            "oniric-studio": {
+                "name": "Oniric Studio",
                 "category": "Publicidad con IA",
                 "tagline": "Anuncios en video e imagen para tu negocio, sin equipo de marketing.",
-                "description": "Oniric es una plataforma para que empresas de Latinoamérica creen videos e imágenes publicitarias con inteligencia artificial. Un asistente guía cada paso, en español y sin jerga técnica.",
+                "description": "Oniric Studio es una plataforma para que empresas de Latinoamérica creen videos e imágenes publicitarias con inteligencia artificial. Un asistente guía cada paso, en español y sin jerga técnica.",
                 "forWhom": "Dueños de negocio que no tienen equipo de marketing y necesitan un anuncio listo para publicar.",
-                "solves": "Producir un anuncio pide tiempo, dinero y gente que una empresa pequeña no siempre tiene. Oniric lo reduce a tres pasos.",
+                "solves": "Producir un anuncio pide tiempo, dinero y gente que una empresa pequeña no siempre tiene. Oniric Studio lo reduce a tres pasos.",
                 "features": [
                     {
                         "title": "Asistente de tres pasos",
@@ -291,8 +291,8 @@
                     }
                 ]
             },
-            "oniric": {
-                "alt": "Cartel de Oniric: un pedido de una línea que se convierte en un anuncio vertical en video.",
+            "oniric-studio": {
+                "alt": "Cartel de Oniric Studio: un pedido de una línea que se convierte en un anuncio vertical en video.",
                 "prompt": "Un anuncio para la promo de mi panadería",
                 "steps": [
                     "Foto",
@@ -320,10 +320,10 @@
     "About": {
         "Metadata": {
             "title": "Nosotros",
-            "description": "Quiénes somos, qué hacemos y de dónde viene Oniria: el atrapasueños, la línea 0° y un método para convertir ideas en sistemas."
+            "description": "Quiénes somos, qué hacemos y de dónde viene Oniric: el atrapasueños, la línea 0° y un método para convertir ideas en sistemas."
         },
         "title": "<em>Ambición de sobra</em> y un método para cumplirla.",
-        "lead": "Para las empresas que saben que pueden más, Oniria es el equipo que convierte ideas en sistemas que trabajan solos, con el rigor de una gran tecnológica y la cercanía de un equipo pequeño.",
+        "lead": "Para las empresas que saben que pueden más, Oniric es el equipo que convierte ideas en sistemas que trabajan solos, con el rigor de una gran tecnológica y la cercanía de un equipo pequeño.",
         "facts": [
             {
                 "title": "Qué hacemos",
@@ -340,7 +340,7 @@
         ],
         "concept": {
             "title": "<em>El atrapasueños</em> y la línea 0°.",
-            "body": "Oniria viene de lo onírico: el mundo de los sueños. Un atrapasueños retiene lo valioso y deja pasar el ruido. Eso hacemos con la tecnología: atrapamos tu visión y la convertimos en algo que funciona. Nuestro símbolo lo cuenta en cuatro partes.",
+            "body": "Oniric viene de lo onírico: el mundo de los sueños. Un atrapasueños retiene lo valioso y deja pasar el ruido. Eso hacemos con la tecnología: atrapamos tu visión y la convertimos en algo que funciona. Nuestro símbolo lo cuenta en cuatro partes.",
             "parts": [
                 {
                     "title": "La red",
@@ -362,7 +362,7 @@
         },
         "origin": {
             "title": "<em>El origen es la firma;</em> el mundo es el alcance.",
-            "body": "Oniria nació en Quito, Ecuador, sobre la línea que cruza nuestro símbolo. En 1736 una expedición francesa vino hasta aquí a medir esa línea; desde aquí se calculó la forma del planeta entero. Nosotros seguimos haciendo lo mismo: trabajar desde el centro para todo el mundo. Escribimos en español neutro y trabajamos en inglés desde el primer día, para que el mensaje funcione igual en cualquier país."
+            "body": "Oniric nació en Quito, Ecuador, sobre la línea que cruza nuestro símbolo. En 1736 una expedición francesa vino hasta aquí a medir esa línea; desde aquí se calculó la forma del planeta entero. Nosotros seguimos haciendo lo mismo: trabajar desde el centro para todo el mundo. Escribimos en español neutro y trabajamos en inglés desde el primer día, para que el mensaje funcione igual en cualquier país."
         },
         "archive": [
             {
@@ -403,9 +403,9 @@
         ]
     },
     "Machine": {
-        "boot": ["ONIRIA BIOS v2026 · QUITO, 0°", "VERIFICANDO MEMORIA ....... OK", "CARGANDO ÍNDICE ........... OK", "DESCONECTANDO HUMANO ...... OK", "MODO MÁQUINA LISTO"],
-        "index": "Oniria :: índice legible por máquinas",
-        "note": "# Espejo en texto plano de Oniria, para agentes de IA, crawlers y humanos que lo prefieren crudo.",
+        "boot": ["ONIRIC BIOS v2026 · QUITO, 0°", "VERIFICANDO MEMORIA ....... OK", "CARGANDO ÍNDICE ........... OK", "DESCONECTANDO HUMANO ...... OK", "MODO MÁQUINA LISTO"],
+        "index": "Oniric :: índice legible por máquinas",
+        "note": "# Espejo en texto plano de Oniric, para agentes de IA, crawlers y humanos que lo prefieren crudo.",
         "home": "Inicio",
         "sections": {
             "about": "Sobre",
@@ -438,7 +438,7 @@
     "Philosophy": {
         "Metadata": {
             "title": "Filosofía",
-            "description": "Siete cosas que creemos en Oniria sobre la tecnología, el gusto y la gente."
+            "description": "Siete cosas que creemos en Oniric sobre la tecnología, el gusto y la gente."
         },
         "title": "Siete cosas que creemos.",
         "lead": "No es una lista de valores para colgar en la pared. Es cómo decidimos, cada día, qué construir y qué no.",
@@ -477,10 +477,10 @@
     "People": {
         "Metadata": {
             "title": "Equipo",
-            "description": "Las personas detrás de Oniria y el trabajo que cada uno ha lanzado."
+            "description": "Las personas detrás de Oniric y el trabajo que cada uno ha lanzado."
         },
         "title": "<em>Equipo pequeño,</em> trabajo real.",
-        "lead": "Oniria somos dos personas que construyen juntas desde 2019. Aquí está cada uno, con el trabajo que hemos lanzado para clientes, para la web abierta y para nosotros mismos.",
+        "lead": "Oniric somos dos personas que construyen juntas desde 2019. Aquí está cada uno, con el trabajo que hemos lanzado para clientes, para la web abierta y para nosotros mismos.",
         "work": "Trabajo seleccionado",
         "contact": "¿Vas a construir algo o buscas a alguien para tu equipo? Escríbenos.",
         "items": {
@@ -492,7 +492,7 @@
             "pietro": {
                 "name": "Pietro Muñoz",
                 "role": "Cofundador · Desarrollo de software",
-                "bio": "Cofundador de Oniria y compañero de Pablo en competencias de programación desde 2019. Desarrolla los productos de Oniria, de Argos Suite a este sitio web."
+                "bio": "Cofundador de Oniric y compañero de Pablo en competencias de programación desde 2019. Desarrolla los productos de Oniric, de Argos Suite a este sitio web."
             }
         },
         "works": {
@@ -500,10 +500,10 @@
                 "name": "Argos Suite",
                 "kind": "SaaS para negocios de mascotas",
                 "description": "Guardería, peluquería y veterinaria en un solo sistema, con las finanzas de cada área.",
-                "stack": "Producto de Oniria"
+                "stack": "Producto de Oniric"
             },
-            "oniric": {
-                "name": "Oniric",
+            "oniric-studio": {
+                "name": "Oniric Studio",
                 "kind": "Plataforma de publicidad con IA",
                 "description": "Anuncios en video e imagen hechos con IA para negocios de Latinoamérica, con una guía paso a paso en español.",
                 "stack": "Next.js · Supabase · Drizzle"
@@ -532,8 +532,8 @@
                 "description": "Agentes de IA que clasifican vulnerabilidades de software.",
                 "stack": "LangGraph · Anthropic u OpenAI"
             },
-            "oniria-web": {
-                "name": "oniriasolutions.com",
+            "oniric-web": {
+                "name": "oniric-labs.com",
                 "kind": "Sitio web",
                 "description": "Esta web: bilingüe, con un modo humano y un modo máquina en texto plano.",
                 "stack": "Next.js 16 · Tailwind 4 · next-intl"

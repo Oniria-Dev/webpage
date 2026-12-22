@@ -8,11 +8,20 @@ const nextConfig: NextConfig = {
 
   // Pages removed in the 2026 redesign; keeps indexed links from 404ing.
   async redirects() {
-    return ['solutions', 'contact', 'education/:path*', 'process/:path*'].map((path) => ({
+    const removed = ['solutions', 'contact', 'education/:path*', 'process/:path*'].map((path) => ({
       source: `/:locale(en|es)/${path}`,
       destination: '/:locale',
       permanent: true,
     }));
+
+    // Oniric became Oniric Studio when the company took the Oniric name.
+    const renamed = {
+      source: '/:locale(en|es)/products/oniric',
+      destination: '/:locale/products/oniric-studio',
+      permanent: true,
+    };
+
+    return [...removed, renamed];
   },
 };
  

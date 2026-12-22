@@ -104,11 +104,11 @@ function ArgosArt({ t, product }: ArtProps) {
   )
 }
 
-/* ── Oniric ──────────────────────────────────────────────────────────────────
+/* ── Oniric Studio ──────────────────────────────────────────────────────────────────
    Spot ink: violet. A one-line prompt on the left, a film strip running
    behind, and the finished vertical ad on the right. */
 function OniricArt({ t }: ArtProps) {
-  const steps = t.raw("oniric.steps") as string[]
+  const steps = t.raw("oniric-studio.steps") as string[]
   const holes = "absolute inset-x-0 h-[0.8cqw] [background:repeating-linear-gradient(to_right,#ebe9e1_0_1cqw,transparent_1cqw_2.4cqw)]"
 
   return (
@@ -132,7 +132,7 @@ function OniricArt({ t }: ArtProps) {
       <div className="absolute top-[6cqw] left-[5cqw] flex max-w-[48cqw] flex-col gap-[1.8cqw]">
         <p className="flex w-fit items-center gap-[1cqw] rounded-full border-[0.18cqw] border-[#0a0a0b] bg-[#ebe9e1] px-[2cqw] py-[1.1cqw] text-[1.7cqw]">
           <span className="text-[#765ba7]">✦</span>
-          {t("oniric.prompt")}
+          {t("oniric-studio.prompt")}
           <span className="animate-caret h-[2cqw] w-[0.18cqw] bg-[#0a0a0b]" />
         </p>
         <ol className="flex items-center gap-[1.2cqw] text-[1.5cqw]">
@@ -148,18 +148,18 @@ function OniricArt({ t }: ArtProps) {
         </ol>
       </div>
 
-      <p className="font-editorial absolute bottom-[-4.5cqw] left-[3cqw] text-[23cqw] leading-none font-bold text-[#765ba7]">Oniric</p>
+      <p className="font-editorial absolute bottom-[-4.3cqw] left-[3cqw] text-[22cqw] leading-none whitespace-nowrap font-bold text-[#765ba7]">Oniric Studio</p>
 
       {/* The finished ad, upright like a phone story, with the logo's ring and spark. */}
       <div className="absolute top-[5cqw] left-[67cqw] aspect-[9/16] w-[22cqw] rotate-3 overflow-hidden rounded-[2.2cqw] border-[0.25cqw] border-[#0a0a0b] bg-[#765ba7] text-[#ebe9e1]">
-        <span className="absolute top-[1.6cqw] left-[1.6cqw] rounded-full bg-[#0a0a0b] px-[1cqw] py-[0.35cqw] text-[1cqw] font-semibold tracking-[0.08em] uppercase">{t("oniric.ad")}</span>
+        <span className="absolute top-[1.6cqw] left-[1.6cqw] rounded-full bg-[#0a0a0b] px-[1cqw] py-[0.35cqw] text-[1cqw] font-semibold tracking-[0.08em] uppercase">{t("oniric-studio.ad")}</span>
         <svg viewBox="4 3 18 17" className="animate-logo-float absolute top-[11cqw] left-1/2 size-[8cqw] -translate-x-1/2">
           <circle cx="11" cy="13" r="6" fill="none" stroke="currentColor" strokeWidth="2.6" />
           <path d="M18.5 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" />
         </svg>
         <div className="absolute inset-x-[1.8cqw] bottom-[2.2cqw]">
-          <p className="font-editorial text-[3.2cqw] leading-[0.95] font-bold">{t("oniric.caption")}</p>
-          <p className="mt-[0.5cqw] text-[1.2cqw] opacity-85">{t("oniric.business")}</p>
+          <p className="font-editorial text-[3.2cqw] leading-[0.95] font-bold">{t("oniric-studio.caption")}</p>
+          <p className="mt-[0.5cqw] text-[1.2cqw] opacity-85">{t("oniric-studio.business")}</p>
           <div className="mt-[1.2cqw] h-[0.4cqw] overflow-hidden rounded-full bg-[#0a0a0b]/30">
             <div className="animate-progress h-full origin-left rounded-full bg-[#0a0a0b]" />
           </div>
@@ -239,6 +239,6 @@ function NoAioArt({ t, product }: ArtProps) {
 
 const arts: Record<string, (props: ArtProps) => ReactNode> = {
   "argos-suite": ArgosArt,
-  oniric: OniricArt,
+  "oniric-studio": OniricArt,
   "no-aio": NoAioArt,
 }
