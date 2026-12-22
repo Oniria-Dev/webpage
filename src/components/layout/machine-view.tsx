@@ -2,7 +2,8 @@ import { Fragment } from "react"
 import { useTranslations } from "next-intl"
 
 import { Link } from "@/src/i18n/navigation"
-import { products } from "@/src/lib/products"
+import { people, works } from "@/src/lib/people"
+import { linkOrder, products } from "@/src/lib/products"
 
 // The MACHINE side of the human / machine toggle: the whole site as plain text,
 // in the spirit of basement.studio's machine mode, but on white. It is always in
@@ -57,17 +58,35 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
+/** The boot screen over the machine view. Pure CSS: the view goes from
+    display:none to block on every switch, which restarts its animations.
+    Each line shows at its own delay, then the screen goes. */
+function Boot({ lines }: { lines: string[] }) {
+  return (
+    <div aria-hidden="true" className="boot fixed inset-0 z-50 bg-white px-[clamp(16px,4vw,48px)] pt-[clamp(24px,5vw,56px)] motion-reduce:hidden">
+      {lines.map((line, i) => (
+        <p key={line} className="boot-line" style={{ animationDelay: `${120 + i * 170}ms` }}>
+          {line}
+          {i === lines.length - 1 && <span className="boot-cursor">█</span>}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 export function MachineView() {
   const m = useTranslations("Machine")
   const nav = useTranslations("Navigation")
   const home = useTranslations("Home")
   const prod = useTranslations("Products")
   const philosophy = useTranslations("Philosophy")
+  const team = useTranslations("People")
 
   const links = [
     { href: "/", label: m("home") },
     { href: "/products", label: nav("products") },
     { href: "/about", label: nav("about") },
+    { href: "/people", label: nav("people") },
     { href: "/philosophy", label: nav("philosophy") },
   ]
   const what = home.raw("what.items") as Item[]
@@ -77,6 +96,7 @@ export function MachineView() {
   return (
     <div className="font-cli hidden min-h-dvh bg-white px-[clamp(16px,4vw,48px)] pt-[clamp(24px,5vw,56px)] pb-32 text-[clamp(17px,1.5vw,21px)] leading-[1.35] text-[#0a0a0b] uppercase machine:block">
       <h1 className="sr-only">Oniric</h1>
+      <Boot lines={m.raw("boot") as string[]} />
       <Banner />
 
       <nav className="mt-8 flex flex-wrap gap-x-5 gap-y-1">
@@ -156,14 +176,37 @@ export function MachineView() {
             </Link>{" "}
             :: {prod(`items.${product.slug}.category`)}
             <p className="pl-[5ch] opacity-60">{prod(`items.${product.slug}.tagline`)}</p>
-            {product.url ? (
-              <p className="pl-[5ch]">
-                &gt; {m("fields.site")}:{" "}
-                <a href={product.url} target="_blank" rel="noopener noreferrer" className="normal-case underline underline-offset-4">
-                  {product.url.replace(/^https:\/\//, "")}
-                </a>
+            {linkOrder
+              .filter((key) => product.links[key])
+              .map((key) => (
+                <p key={key} className="pl-[5ch]">
+                  &gt; {m(`fields.${key}`)}:{" "}
+                  <a href={product.links[key]} target="_blank" rel="noopener noreferrer" className="normal-case underline underline-offset-4">
+                    {product.links[key]!.replace(/^https:\/\//, "")}
+                  </a>
+                </p>
+              ))}
+          </li>
+        ))}
+      </ol>
+
+      <Rule label={m("sections.people")} />
+      <ol className="max-w-[70ch] space-y-4">
+        {people.map((person) => (
+          <li key={person.slug}>
+            <p>
+              {team(`items.${person.slug}.name`)} :: {team(`items.${person.slug}.role`)}
+            </p>
+            <p className="pl-[5ch] opacity-60">{team(`items.${person.slug}.bio`)}</p>
+            {person.works.map((slug) => (
+              <p key={slug} className="pl-[5ch]">
+                &gt;{" "}
+                <a href={works[slug].href} className="underline underline-offset-4">
+                  {team(`works.${slug}.name`)}
+                </a>{" "}
+                :: {team(`works.${slug}.kind`)}
               </p>
-            ) : null}
+            ))}
           </li>
         ))}
       </ol>

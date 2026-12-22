@@ -1,6 +1,5 @@
 {
     "LocaleSwitcher": {
-        "select_language": "Español",
         "language": {
             "en": "Inglés",
             "es": "Español"
@@ -10,9 +9,9 @@
         "products": "Productos",
         "services": "¿Qué hacemos?",
         "about": "Nosotros",
+        "people": "Equipo",
         "philosophy": "Filosofía",
         "menu": "Menú",
-        "theme": "Cambiar tema",
         "tagline": "Del sueño al sistema.",
         "signature": "Desde el centro del mundo, para todo el mundo",
         "origin": "0° · Quito, Ecuador"
@@ -99,12 +98,16 @@
         },
         "contact": {
             "title": "Hagamos algo a lo grande."
+        },
+        "people": {
+            "title": "Quién lo construye",
+            "more": "Conoce al equipo"
         }
     },
     "Products": {
         "Metadata": {
             "title": "Productos",
-            "description": "Argos Suite y Oniric Studio: los productos que Oniric diseña y opera."
+            "description": "Argos Suite, Oniric Studio y No AIO: los productos que Oniric diseña, lanza y opera."
         },
         "label": "Productos",
         "title": "<em>Ideas propias,</em> sistemas en marcha.",
@@ -114,9 +117,6 @@
         "visit": "Visitar {name}",
         "includes": {
             "title": "<em>De la pantalla</em> al trabajo diario."
-        },
-        "screens": {
-            "title": "<em>Una idea</em> por pantalla."
         },
         "items": {
             "argos-suite": {
@@ -152,14 +152,22 @@
                         "description": "Cada negocio activa solo lo que usa. Una peluquería no ve las pantallas de la clínica."
                     }
                 ],
-                "shots": {
-                    "panel": "Panel general",
-                    "guarderia": "Guardería",
-                    "veterinaria": "Veterinaria",
-                    "finanzas": "Finanzas"
-                }
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "tipos de negocio en un solo sistema: guardería, peluquería y veterinaria"
+                    },
+                    {
+                        "value": "1",
+                        "label": "ficha de cliente y mascota, compartida por todas las áreas"
+                    },
+                    {
+                        "value": "Web",
+                        "label": "funciona en el navegador, sin instalar nada"
+                    }
+                ]
             },
-            "oniric": {
+            "oniric-studio": {
                 "name": "Oniric Studio",
                 "category": "Publicidad con IA",
                 "tagline": "Anuncios en video e imagen para tu negocio, sin equipo de marketing.",
@@ -192,13 +200,121 @@
                         "description": "Compras paquetes pequeños de créditos y pagas solo por lo que generas."
                     }
                 ],
-                "shots": {
-                    "crear": "Crear anuncio",
-                    "inicio": "Inicio",
-                    "director": "Director creativo",
-                    "calendario": "Calendario comercial"
-                }
+                "highlights": [
+                    {
+                        "value": "3",
+                        "label": "pasos de la foto de tu producto al anuncio terminado"
+                    },
+                    {
+                        "value": "ES",
+                        "label": "hecho en español, para negocios de Latinoamérica"
+                    },
+                    {
+                        "value": "Prepago",
+                        "label": "paquetes de créditos: pagas solo por lo que generas"
+                    }
+                ]
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "category": "Extensión de Chrome de código abierto",
+                "tagline": "Google, sin el resumen de IA.",
+                "description": "No AIO quita la Visión general creada por IA de Google y, si quieres, también la pestaña Modo IA. Google no tiene una opción para desactivarla, así que No AIO es ese interruptor. No recolecta datos, es código abierto con licencia MIT y no está afiliada a Google.",
+                "forWhom": "Estudiantes, investigadores y cualquiera que quiera leer las fuentes antes que un resumen de ellas.",
+                "solves": "Google pone un resumen de IA sobre los resultados y no deja apagarlo. No AIO lo esconde mientras carga, así que lo primero que lees es una fuente real.",
+                "features": [
+                    {
+                        "title": "Modo Ocultar",
+                        "description": "El modo por defecto. Mantienes la página completa de resultados, con imágenes, videos y Más preguntas, y solo se va el bloque de IA."
+                    },
+                    {
+                        "title": "Modo Web",
+                        "description": "Cada búsqueda se abre en el filtro Web de Google, así que el resumen de IA ni se genera."
+                    },
+                    {
+                        "title": "Pestaña Modo IA",
+                        "description": "Un interruptor oculta también la pestaña Modo IA."
+                    },
+                    {
+                        "title": "Donde esté Google",
+                        "description": "Funciona en los 187 dominios oficiales de Google y reconoce el título del resumen de IA en 10 idiomas."
+                    },
+                    {
+                        "title": "Cero datos",
+                        "description": "Sin analíticas, sin anuncios, sin peticiones de red y sin código remoto."
+                    },
+                    {
+                        "title": "Código abierto",
+                        "description": "Licencia MIT en GitHub. Los idiomas nuevos y las correcciones vienen de quienes la usan."
+                    }
+                ],
+                "highlights": [
+                    {
+                        "value": "187",
+                        "label": "dominios oficiales de Google cubiertos"
+                    },
+                    {
+                        "value": "10",
+                        "label": "idiomas en los que reconoce el resumen de IA"
+                    },
+                    {
+                        "value": "0",
+                        "label": "datos recolectados: sin rastreo ni código remoto"
+                    }
+                ]
             }
+        },
+        "links": {
+            "site": "Visitar {name}",
+            "store": "Agregar a Chrome",
+            "github": "Código en GitHub"
+        },
+        "openSource": "Código abierto",
+        "art": {
+            "argos-suite": {
+                "alt": "Cartel de Argos Suite: una sola ficha de cliente y mascota, compartida por guardería, peluquería y veterinaria.",
+                "record": "Ficha de cliente y mascota",
+                "pet": "Luna",
+                "breed": "Golden retriever · 4 años",
+                "rows": [
+                    {
+                        "area": "Guardería",
+                        "note": "Ingresó a las 8:12"
+                    },
+                    {
+                        "area": "Peluquería",
+                        "note": "Baño y corte a las 11:00"
+                    },
+                    {
+                        "area": "Veterinaria",
+                        "note": "Vacuna pendiente el viernes"
+                    }
+                ]
+            },
+            "oniric-studio": {
+                "alt": "Cartel de Oniric Studio: un pedido de una línea que se convierte en un anuncio vertical en video.",
+                "prompt": "Un anuncio para la promo de mi panadería",
+                "steps": [
+                    "Foto",
+                    "Estilo",
+                    "Anuncio"
+                ],
+                "ad": "Anuncio",
+                "caption": "Promo de fin de semana",
+                "business": "Tu panadería"
+            },
+            "no-aio": {
+                "alt": "Cartel de No AIO: una página de resultados donde la vista creada con IA aparece tachada y se pliega.",
+                "query": "mejores botas para la lluvia",
+                "tabs": [
+                    "Todo",
+                    "Imágenes",
+                    "Videos",
+                    "Modo IA"
+                ],
+                "overview": "Vista creada con IA"
+            },
+            "next": "La próxima pieza, todavía en obra."
         }
     },
     "About": {
@@ -287,6 +403,7 @@
         ]
     },
     "Machine": {
+        "boot": ["ONIRIC BIOS v2026 · QUITO, 0°", "VERIFICANDO MEMORIA ....... OK", "CARGANDO ÍNDICE ........... OK", "DESCONECTANDO HUMANO ...... OK", "MODO MÁQUINA LISTO"],
         "index": "Oniric :: índice legible por máquinas",
         "note": "# Espejo en texto plano de Oniric, para agentes de IA, crawlers y humanos que lo prefieren crudo.",
         "home": "Inicio",
@@ -298,7 +415,8 @@
             "how": "Cómo trabajamos",
             "origin": "Origen",
             "philosophy": "Filosofía",
-            "contact": "Contacto"
+            "contact": "Contacto",
+            "people": "Equipo"
         },
         "fields": {
             "name": "Nombre",
@@ -311,7 +429,9 @@
             "title": "Título",
             "photo": "Foto",
             "example": "Ejemplo",
-            "site": "Sitio"
+            "site": "Sitio",
+            "store": "Tienda",
+            "github": "GitHub"
         },
         "photo": "Crucita, Ecuador. 2026"
     },
@@ -353,5 +473,71 @@
             }
         ],
         "cta": "¿Te suena? Escríbenos."
+    },
+    "People": {
+        "Metadata": {
+            "title": "Equipo",
+            "description": "Las personas detrás de Oniric y el trabajo que cada uno ha lanzado."
+        },
+        "title": "<em>Equipo pequeño,</em> trabajo real.",
+        "lead": "Oniric somos dos personas que construyen juntas desde 2019. Aquí está cada uno, con el trabajo que hemos lanzado para clientes, para la web abierta y para nosotros mismos.",
+        "work": "Trabajo seleccionado",
+        "contact": "¿Vas a construir algo o buscas a alguien para tu equipo? Escríbenos.",
+        "items": {
+            "pablo": {
+                "name": "Pablo Jarrín",
+                "role": "Fundador · Datos e IA",
+                "bio": "Ciencias de la Computación en la USFQ, promoción 2026. Construye pipelines de datos, agentes de IA y los productos que corren sobre ellos, de la base de datos a la pantalla."
+            },
+            "pietro": {
+                "name": "Pietro Muñoz",
+                "role": "Cofundador · Desarrollo de software",
+                "bio": "Cofundador de Oniric y compañero de Pablo en competencias de programación desde 2019. Desarrolla los productos de Oniric, de Argos Suite a este sitio web."
+            }
+        },
+        "works": {
+            "argos-suite": {
+                "name": "Argos Suite",
+                "kind": "SaaS para negocios de mascotas",
+                "description": "Guardería, peluquería y veterinaria en un solo sistema, con las finanzas de cada área.",
+                "stack": "Producto de Oniric"
+            },
+            "oniric-studio": {
+                "name": "Oniric Studio",
+                "kind": "Plataforma de publicidad con IA",
+                "description": "Anuncios en video e imagen hechos con IA para negocios de Latinoamérica, con una guía paso a paso en español.",
+                "stack": "Next.js · Supabase · Drizzle"
+            },
+            "no-aio": {
+                "name": "No AIO",
+                "kind": "Extensión de Chrome de código abierto",
+                "description": "Oculta el AI Overview de Google en los resultados de búsqueda. Pública en la Chrome Web Store.",
+                "stack": "Extensión de Chrome · código abierto"
+            },
+            "macrobiotics": {
+                "name": "Macrobiotics & Organics",
+                "kind": "Plataforma para cliente",
+                "description": "Catálogo bilingüe y panel de administración para una marca de alimentos saludables, en producción.",
+                "stack": "Next.js 16 · PostgreSQL · Redis · Auth.js · Docker"
+            },
+            "nyc-tlc": {
+                "name": "Pipeline de taxis de NYC",
+                "kind": "Ingeniería de datos",
+                "description": "Pipeline ELT sobre los viajes de taxi de Nueva York, de los archivos crudos a un modelo listo para análisis.",
+                "stack": "Spark · Snowflake · Python"
+            },
+            "centinelagents": {
+                "name": "CentinelAgents",
+                "kind": "Agentes de IA · seguridad",
+                "description": "Agentes de IA que clasifican vulnerabilidades de software.",
+                "stack": "LangGraph · Anthropic u OpenAI"
+            },
+            "oniric-web": {
+                "name": "oniric-labs.com",
+                "kind": "Sitio web",
+                "description": "Esta web: bilingüe, con un modo humano y un modo máquina en texto plano.",
+                "stack": "Next.js 16 · Tailwind 4 · next-intl"
+            }
+        }
     }
 }

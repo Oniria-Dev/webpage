@@ -6,8 +6,10 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "",                     priority: 1.0, changeFrequency: "weekly" },
   { path: "/products",             priority: 0.9, changeFrequency: "monthly" },
   { path: "/products/argos-suite", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/products/oniric",      priority: 0.8, changeFrequency: "monthly" },
+  { path: "/products/oniric-studio",      priority: 0.8, changeFrequency: "monthly" },
+  { path: "/products/no-aio",      priority: 0.8, changeFrequency: "monthly" },
   { path: "/about",                priority: 0.7, changeFrequency: "monthly" },
+  { path: "/people",               priority: 0.7, changeFrequency: "monthly" },
   { path: "/philosophy",           priority: 0.6, changeFrequency: "monthly" },
 ];
 

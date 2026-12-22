@@ -7,7 +7,7 @@ import { SiteHeader } from '@/src/components/layout/site-header';
 import Footer from '@/src/components/layout/footer';
 import { MachineView } from '@/src/components/layout/machine-view';
 import { ModeToggle } from '@/src/components/layout/mode-toggle';
-import { Imbue, Inter_Tight, VT323 } from "next/font/google"
+import { IBM_Plex_Mono, Imbue, Inter_Tight, VT323 } from "next/font/google"
 import { ThemeProvider } from "../../components/theme-provider"
 import { cn } from "../../lib/utils";
 
@@ -30,8 +30,15 @@ const fontSerif = Imbue({
 // Engineering bag lettering, whose actual face isn't public.
 const fontGrotesk = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "700"],
   variable: "--font-inter-tight",
+})
+
+// Catalogue labels on the products: inventory code, stack, category.
+const fontLabel = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
 })
 
 type Props = {
@@ -72,7 +79,7 @@ export default async function LocaleLayout({children, params}: Props) {
   }
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontSerif.variable, fontGrotesk.variable)} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontSerif.variable, fontGrotesk.variable, fontLabel.variable)} suppressHydrationWarning>
       <body>
         <ThemeProvider forcedTheme="light">
             <NextIntlClientProvider>

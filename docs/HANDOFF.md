@@ -10,6 +10,10 @@
   El remoto viejo `Pietro3505/oniria-web` ya no existe.
 - **Qué es:** el landing/portafolio de Oniria (oniriasolutions.com). Es Next.js 16 (App Router),
   TypeScript, Tailwind 4, shadcn y next-intl, con locales `es` y `en`.
+- **Cambio de nombre (2026-12-22):** la empresa pasa de Oniria Solutions a **Oniric Labs** ("Oniric" en texto
+  corrido), con dominio `oniric-labs.com`. El producto Oniric pasa a **Oniric Studio** (`/products/oniric-studio`,
+  `studio.oniric-labs.com`). La razón social del footer sigue siendo ONIRIASOLUTIONS. Lo de abajo y `brand/`
+  todavía usan los nombres viejos.
 - **Ambición del dueño:** "Oniria es la empresa de software con más gusto y más épica del mundo".
   La página es una tienda de diseñador estilo MoMA, pero para software: un mashup irreverente
   y cohesivo, multipágina (no single page).
