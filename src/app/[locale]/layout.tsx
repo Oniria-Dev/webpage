@@ -51,10 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isEs = locale === "es";
   return {
     alternates: {
-      canonical: `https://oniriasolutions.com/${locale}`,
+      canonical: `https://oniric-labs.com/${locale}`,
       languages: {
-        en: "https://oniriasolutions.com/en",
-        es: "https://oniriasolutions.com/es",
+        en: "https://oniric-labs.com/en",
+        es: "https://oniric-labs.com/es",
       },
     },
     openGraph: {

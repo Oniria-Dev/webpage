@@ -6,14 +6,14 @@ export const products = [
     dir: "argos",
     images: ["panel", "guarderia", "veterinaria", "finanzas"],
     year: 2026,
-    url: "https://argos.oniriasolutions.com",
+    url: "https://argos.oniric-labs.com",
   },
   {
     slug: "oniric",
     dir: "oniric",
     images: ["crear", "inicio", "director", "calendario"],
     year: 2026,
-    url: "https://oniric.oniriasolutions.com",
+    url: "https://oniric.oniric-labs.com",
   },
 ] as const;
 

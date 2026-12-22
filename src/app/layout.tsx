@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://oniriasolutions.com'),
+  metadataBase: new URL('https://oniric-labs.com'),
   title: {
-    default: 'Oniria Solutions',
-    template: '%s | Oniria Solutions',
+    default: 'Oniric Labs',
+    template: '%s | Oniric Labs',
   },
   description: 'Custom software, automation and AI for companies that want to stop running by hand and start growing.',
   openGraph: {
     type: 'website',
-    siteName: 'Oniria Solutions',
+    siteName: 'Oniric Labs',
   },
   twitter: {
     card: 'summary_large_image',

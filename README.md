@@ -37,7 +37,7 @@ caching and TLS are Vercel's.
 | Trigger | Result |
 | --- | --- |
 | Open a PR against `main` | `CI / Quality Checks` runs lint + typecheck + build, and Vercel posts a preview URL on the PR |
-| Merge to `main` | Vercel deploys to production at `www.oniriasolutions.com` |
+| Merge to `main` | Vercel deploys to production at `www.oniric-labs.com` |
 
 `CI / Quality Checks` is a required check, so a red build blocks the merge. Push straight to `main`
 and you bypass it — use a PR.

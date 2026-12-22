@@ -158,7 +158,7 @@ export default function LandingPage() {
       {/* The close: one huge line on black that opens the visitor's mail. */}
       <section className="bg-[#0a0a0b] text-white">
         <a
-          href="mailto:info@oniriasolutions.com"
+          href="mailto:info@oniric-labs.com"
           className="group block px-[calc(clamp(4px,1.5vw,16px)+24px)] py-[clamp(96px,12vw,200px)]"
         >
           <span
@@ -171,7 +171,7 @@ export default function LandingPage() {
             data-reveal
             className="mt-[clamp(24px,3vw,48px)] block text-[clamp(18px,1.5vw,22px)] underline decoration-1 underline-offset-4 group-hover:no-underline"
           >
-            info@oniriasolutions.com
+            info@oniric-labs.com
           </span>
         </a>
       </section>

@@ -25,14 +25,14 @@
     "Home": {
         "Metadata": {
             "title": "Software, automation and AI for business",
-            "description": "Oniria builds custom software, automation and artificial intelligence for companies that want to stop running by hand and start growing."
+            "description": "Oniric builds custom software, automation and artificial intelligence for companies that want to stop running by hand and start growing."
         },
         "hero": {
             "label": "0° · Software · AI · Automation",
             "title": "<em>From dream</em> to system.",
-            "lead": "Oniria builds software, automation and artificial intelligence for companies that want to stop running by hand and start growing.",
+            "lead": "Oniric builds software, automation and artificial intelligence for companies that want to stop running by hand and start growing.",
             "products": "See products",
-            "about": "Meet Oniria"
+            "about": "Meet Oniric"
         },
         "what": {
             "label": "What we do",
@@ -90,7 +90,7 @@
             "label": "Origin",
             "title": "<em>From the center of the world,</em> for the whole world.",
             "body": "The line that crosses our logo is the equator: the only one that goes all the way around the planet and joins both hemispheres. We were born on it, which is why we work for any market.",
-            "link": "Meet Oniria"
+            "link": "Meet Oniric"
         },
         "Hero": {
             "line1": "AI is the ocean.",
@@ -104,7 +104,7 @@
     "Products": {
         "Metadata": {
             "title": "Products",
-            "description": "Argos Suite and Oniric: the products Oniria designs and runs."
+            "description": "Argos Suite and Oniric Studio: the products Oniric designs and runs."
         },
         "label": "Products",
         "title": "<em>Our own ideas,</em> running as systems.",
@@ -160,12 +160,12 @@
                 }
             },
             "oniric": {
-                "name": "Oniric",
+                "name": "Oniric Studio",
                 "category": "Advertising with AI",
                 "tagline": "Video and image ads for your business, with no marketing team.",
-                "description": "Oniric is a platform for Latin American companies to create advertising videos and images with artificial intelligence. An assistant guides every step, in Spanish and without technical jargon.",
+                "description": "Oniric Studio is a platform for Latin American companies to create advertising videos and images with artificial intelligence. An assistant guides every step, in Spanish and without technical jargon.",
                 "forWhom": "Business owners who have no marketing team and need an ad that is ready to publish.",
-                "solves": "Producing an ad takes time, money and people a small company does not always have. Oniric cuts it down to three steps.",
+                "solves": "Producing an ad takes time, money and people a small company does not always have. Oniric Studio cuts it down to three steps.",
                 "features": [
                     {
                         "title": "Three-step assistant",
@@ -204,10 +204,10 @@
     "About": {
         "Metadata": {
             "title": "About",
-            "description": "Who we are, what we do and where Oniria comes from: the dreamcatcher, the 0° line and a method for turning ideas into systems."
+            "description": "Who we are, what we do and where Oniric comes from: the dreamcatcher, the 0° line and a method for turning ideas into systems."
         },
         "title": "<em>Ambition to spare</em> and a method to deliver it.",
-        "lead": "For companies that know they can do more, Oniria is the team that turns ideas into systems that work on their own, with the rigor of a big tech company and the closeness of a small team.",
+        "lead": "For companies that know they can do more, Oniric is the team that turns ideas into systems that work on their own, with the rigor of a big tech company and the closeness of a small team.",
         "facts": [
             {
                 "title": "What we do",
@@ -224,7 +224,7 @@
         ],
         "concept": {
             "title": "<em>The dreamcatcher</em> and the 0° line.",
-            "body": "Oniria comes from the oneiric: the world of dreams. A dreamcatcher keeps what is valuable and lets the noise through. That is what we do with technology: we catch your vision and turn it into something that works. Our symbol tells it in four parts.",
+            "body": "Oniric comes from the oneiric: the world of dreams. A dreamcatcher keeps what is valuable and lets the noise through. That is what we do with technology: we catch your vision and turn it into something that works. Our symbol tells it in four parts.",
             "parts": [
                 {
                     "title": "The net",
@@ -246,7 +246,7 @@
         },
         "origin": {
             "title": "<em>The origin is the signature;</em> the world is the reach.",
-            "body": "Oniria was born in Quito, Ecuador, on the line that crosses our symbol. In 1736 a French expedition came here to measure that line; from here, the shape of the whole planet was worked out. We still do the same: work from the center, for the whole world. We write in neutral Spanish and work in English from day one, so the message lands the same in any country."
+            "body": "Oniric was born in Quito, Ecuador, on the line that crosses our symbol. In 1736 a French expedition came here to measure that line; from here, the shape of the whole planet was worked out. We still do the same: work from the center, for the whole world. We write in neutral Spanish and work in English from day one, so the message lands the same in any country."
         },
         "archive": [
             {
@@ -287,8 +287,8 @@
         ]
     },
     "Machine": {
-        "index": "Oniria :: machine-readable index",
-        "note": "# Plain-text mirror of Oniria, for AI agents, crawlers and humans who prefer it raw.",
+        "index": "Oniric :: machine-readable index",
+        "note": "# Plain-text mirror of Oniric, for AI agents, crawlers and humans who prefer it raw.",
         "home": "Home",
         "sections": {
             "about": "About",
@@ -318,7 +318,7 @@
     "Philosophy": {
         "Metadata": {
             "title": "Philosophy",
-            "description": "Seven things we believe at Oniria about technology, taste and people."
+            "description": "Seven things we believe at Oniric about technology, taste and people."
         },
         "title": "Seven things we believe.",
         "lead": "Not a list of values to hang on the wall. It is how we decide, every day, what to build and what not to.",

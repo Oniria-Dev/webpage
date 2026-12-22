@@ -21,7 +21,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="wrap flex items-center justify-between py-3">
-        <Link href="/" aria-label="Oniria Solutions">
+        <Link href="/" aria-label="Oniric Labs">
           {/* 140px is the lockup's minimum width in the brand manual. */}
           <Lockup aria-hidden className="h-auto w-[140px]" />
         </Link>

@@ -18,7 +18,7 @@ const GLYPHS: Record<string, string[]> = {
   N: ["█   █", "██  █", "█ █ █", "█  ██", "█   █"],
   I: ["█████", "  █  ", "  █  ", "  █  ", "█████"],
   R: ["████ ", "█   █", "████ ", "█  █ ", "█   █"],
-  A: [" ███ ", "█   █", "█████", "█   █", "█   █"],
+  C: [" ████", "█    ", "█    ", "█    ", " ████"],
 }
 
 const plain = (s: string) => s.replace(/<\/?[^>]+>/g, "")
@@ -26,7 +26,7 @@ const plain = (s: string) => s.replace(/<\/?[^>]+>/g, "")
 function Banner() {
   return (
     <div aria-hidden="true" className="flex gap-[1ch] font-mono text-[clamp(9px,1.6vw,18px)] leading-none">
-      {Array.from("ONIRIA").map((ch, i) => (
+      {Array.from("ONIRIC").map((ch, i) => (
         <pre key={i} className={ch === "O" ? "text-[#ED1C24]" : undefined}>
           {GLYPHS[ch].join("\n")}
         </pre>
@@ -76,7 +76,7 @@ export function MachineView() {
 
   return (
     <div className="font-cli hidden min-h-dvh bg-white px-[clamp(16px,4vw,48px)] pt-[clamp(24px,5vw,56px)] pb-32 text-[clamp(17px,1.5vw,21px)] leading-[1.35] text-[#0a0a0b] uppercase machine:block">
-      <h1 className="sr-only">Oniria</h1>
+      <h1 className="sr-only">Oniric</h1>
       <Banner />
 
       <nav className="mt-8 flex flex-wrap gap-x-5 gap-y-1">
@@ -100,17 +100,17 @@ export function MachineView() {
 
       <Rule label={m("sections.about")} />
       <dl className="max-w-[90ch]">
-        <Row label={m("fields.name")}>Oniria Solutions</Row>
+        <Row label={m("fields.name")}>Oniric Labs</Row>
         <Row label={m("fields.origin")}>{nav("origin")}</Row>
         <Row label={m("fields.does")}>{what.map((item) => item.title).join(", ")}</Row>
         <Row label={m("fields.email")}>
-          <a href="mailto:info@oniriasolutions.com" className="underline underline-offset-4">
-            info@oniriasolutions.com
+          <a href="mailto:info@oniric-labs.com" className="underline underline-offset-4">
+            info@oniric-labs.com
           </a>
         </Row>
         <Row label={m("fields.instagram")}>
-          <a href="https://www.instagram.com/oniriasolutions" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-            @oniriasolutions
+          <a href="https://www.instagram.com/oniriclabs" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            @oniriclabs
           </a>
         </Row>
         <Row label={m("fields.signature")}>{nav("signature")}</Row>
@@ -204,8 +204,8 @@ export function MachineView() {
       <Rule label={m("sections.contact")} />
       <p className="max-w-[70ch]">
         {home("contact.title")}{" "}
-        <a href="mailto:info@oniriasolutions.com" className="underline underline-offset-4">
-          info@oniriasolutions.com
+        <a href="mailto:info@oniric-labs.com" className="underline underline-offset-4">
+          info@oniric-labs.com
         </a>
       </p>
 

@@ -5,7 +5,7 @@ import { products } from "@/src/lib/products"
 
 // The wheel only reads as a ring with several pieces, and there are two
 // products, so for now each product screenshot is its own card.
-// TODO: real covers per piece; Oniric has no screenshots yet (cover.svg is a stand-in).
+// TODO: real covers per piece; Oniric Studio has no screenshots yet (cover.svg is a stand-in).
 export function ProductsWheel() {
   const t = useTranslations("Products")
   // The wheel renders plain <a>s, so the locale has to be in the href.

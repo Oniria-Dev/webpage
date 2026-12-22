@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://oniriasolutions.com/sitemap.xml",
+    sitemap: "https://oniric-labs.com/sitemap.xml",
   };
 }

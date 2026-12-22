@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const BASE_URL = "https://oniriasolutions.com";
+const BASE_URL = "https://oniric-labs.com";
 const LOCALES = ["en", "es"];
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "",                     priority: 1.0, changeFrequency: "weekly" },
