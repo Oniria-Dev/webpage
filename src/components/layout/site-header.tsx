@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl"
 
 import { Link, usePathname } from "@/src/i18n/navigation"
 import { HalftoneMark } from "@/src/components/ui/halftone-mark"
-import { LOCKUP_MARKUP, LOCKUP_VIEWBOX } from "@/src/components/brand/lockup-markup"
+import { LABS_PATH, LOCKUP_MARKUP, LOCKUP_VIEWBOX } from "@/src/components/brand/lockup-markup"
 import { MobileMenu, type NavItem } from "@/src/components/layout/mobile-menu"
 
 const links = [
@@ -31,13 +31,21 @@ export function SiteHeader() {
 
   return (
       <header className={`${onPhoto ? "absolute inset-x-0 top-0" : "relative"} z-10 flex items-center justify-between p-[clamp(4px,1.5vw,16px)] pr-[clamp(16px,3vw,40px)]`}>
-        <Link href="/" className="block">
+        <Link href="/" className="relative block">
           <HalftoneMark
             source={{ kind: "svg", markup: LOCKUP_MARKUP, viewBox: LOCKUP_VIEWBOX }}
-            label="Oniric"
+            label="Oniric Labs"
             ink={onPhoto ? "#ffffff" : "#0a0a0b"}
             className="w-[clamp(230px,25vw,420px)]"
           />
+          {/* Sits on the artwork, inside HalftoneMark's 24px pad. */}
+          <svg
+            viewBox={LOCKUP_VIEWBOX.join(" ")}
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-6 left-6 w-[calc(100%-48px)] ${onPhoto ? "text-white" : "text-[#0a0a0b]"}`}
+          >
+            <path d={LABS_PATH} fill="currentColor" />
+          </svg>
         </Link>
         <div className="ml-auto flex items-center gap-[clamp(16px,2vw,28px)]">
           <nav className={`font-editorial hidden items-baseline gap-x-3 text-[clamp(20px,1.8vw,28px)] leading-tight md:flex ${onPhoto ? "text-white" : "text-[#0a0a0b]"}`}>

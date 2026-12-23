@@ -20,17 +20,25 @@ const GLYPHS: Record<string, string[]> = {
   I: ["█████", "  █  ", "  █  ", "  █  ", "█████"],
   R: ["████ ", "█   █", "████ ", "█  █ ", "█   █"],
   C: [" ████", "█    ", "█    ", "█    ", " ████"],
+  L: ["█    ", "█    ", "█    ", "█    ", "█████"],
+  A: [" ███ ", "█   █", "█████", "█   █", "█   █"],
+  B: ["████ ", "█   █", "████ ", "█   █", "████ "],
+  S: [" ████", "█    ", " ███ ", "    █", "████ "],
 }
 
 const plain = (s: string) => s.replace(/<\/?[^>]+>/g, "")
 
 function Banner() {
   return (
-    <div aria-hidden="true" className="flex gap-[1ch] font-mono text-[clamp(9px,1.6vw,18px)] leading-none">
-      {Array.from("ONIRIC").map((ch, i) => (
-        <pre key={i} className={ch === "O" ? "text-[#ED1C24]" : undefined}>
-          {GLYPHS[ch].join("\n")}
-        </pre>
+    <div aria-hidden="true" className="flex flex-wrap gap-x-[4ch] gap-y-[1em] font-mono text-[clamp(9px,1.6vw,18px)] leading-none">
+      {["ONIRIC", "LABS"].map((word) => (
+        <div key={word} className="flex gap-[1ch]">
+          {Array.from(word).map((ch, i) => (
+            <pre key={i} className={ch === "O" ? "text-[#ED1C24]" : undefined}>
+              {GLYPHS[ch].join("\n")}
+            </pre>
+          ))}
+        </div>
       ))}
     </div>
   )
@@ -95,7 +103,7 @@ export function MachineView() {
 
   return (
     <div className="font-cli hidden min-h-dvh bg-white px-[clamp(16px,4vw,48px)] pt-[clamp(24px,5vw,56px)] pb-32 text-[clamp(17px,1.5vw,21px)] leading-[1.35] text-[#0a0a0b] uppercase machine:block">
-      <h1 className="sr-only">Oniric</h1>
+      <h1 className="sr-only">Oniric Labs</h1>
       <Boot lines={m.raw("boot") as string[]} />
       <Banner />
 
