@@ -1,5 +1,8 @@
 name: CI
 
+# Every PR and push to `main` is checked; when `main` passes, it is deployed to
+# production on Vercel.
+
 on:
   pull_request:
     branches: [main]
@@ -41,7 +44,44 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
-      # Catches build breaks on the PR, before Vercel ever builds `main`.
+      # Catches build breaks on the PR, before `main` is ever deployed.
       # Needs no env.
       - name: Build
         run: pnpm build
+
+  # Runs on a push to `main`, or on a manual run of this workflow from `main`.
+  # Vercel builds the uploaded source with the project's own settings, and the
+  # step waits for the result, so a failed build fails this job and the previous
+  # deployment keeps serving. Vercel's own deploys of `main` are off (vercel.json).
+  deploy:
+    name: Deploy to Production
+    needs: quality
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://www.oniric-labs.com
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check Vercel secrets
+        run: |
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing repository secret $name (see README, Deployment)"
+              missing=1
+            fi
+          done
+          exit "${missing:-0}"
+
+      - name: Deploy to Vercel
+        run: npx --yes vercel@69 deploy --prod --yes --token="$VERCEL_TOKEN"

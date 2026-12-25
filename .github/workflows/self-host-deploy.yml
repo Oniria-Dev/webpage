@@ -1,7 +1,7 @@
 name: Deploy to self-hosted VPS (manual)
 
-# Manual only. Production is Vercel, deployed from `main` by its GitHub
-# integration. This keeps the Docker + Cloudflare Tunnel path in this repo
+# Manual only. Production is Vercel, deployed from `main` by the `deploy` job in
+# ci.yml. This keeps the Docker + Cloudflare Tunnel path in this repo
 # runnable if we ever move hosts.
 #
 # Requires: DEPLOY_HOST / DEPLOY_USER / DEPLOY_KEY / DEPLOY_PORT secrets, and a
