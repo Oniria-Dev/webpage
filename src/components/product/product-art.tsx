@@ -29,21 +29,6 @@ export function ProductArt({ product, className }: { product: Product; className
   )
 }
 
-/** The piece still to come: an empty plinth with the logo's red dot. */
-export function NextArt({ className }: { className?: string }) {
-  const t = useTranslations("Products.art")
-  return (
-    <div role="img" aria-label={t("next")} className={cn(frame, "bg-[#ebe9e1]", className)}>
-      <div aria-hidden="true" className="absolute inset-[3cqw] grid place-items-center border-[0.15cqw] border-dashed border-[#0a0a0b]/40">
-        <span className="relative grid size-[6cqw] place-items-center">
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#ED1C24]/60" />
-          <span className="size-[2.4cqw] rounded-full bg-[#ED1C24]" />
-        </span>
-      </div>
-    </div>
-  )
-}
-
 /* All three are printed the same way, after Swissted: bone paper (#ebe9e1),
    black ink (#0a0a0b) and one spot ink per product, flat. No gradients, blur
    or shadows; tints of an ink stand in for a screen. The big word is always

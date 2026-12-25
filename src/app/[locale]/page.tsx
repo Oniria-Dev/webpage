@@ -6,7 +6,6 @@ import Image from "next/image";
 import heroPhoto from "@/public/images/crucita-hero.webp";
 import { ScrambleTitle } from "@/src/components/scramble-title";
 import { ProductIndex } from "@/src/components/product-index";
-import { Cedula } from "@/src/components/cedula";
 import { HeroTitle } from "@/src/components/hero-title";
 import { RevealOnScroll } from "@/src/components/reveal-on-scroll";
 import { Link } from "@/src/i18n/navigation";
@@ -63,22 +62,6 @@ export default function LandingPage() {
             <span className="block">{t("line1")}</span>
             <span className="block">{t("line2")}</span>
           </HeroTitle>
-          {/* Pinned just under the boat. The photo is object-cover and
-              centred, so its scale is max(width/1080, height/607) and a point
-              (x, y) in the 1080×607 file sits at 50% + (x - 540, y - 303.5) × scale. */}
-          {/* On a phone the stern is off-screen, so the label stops 16px short
-              of the edge; 24px there keeps white on #ED1C24 legible (3:1, large text). */}
-          <Cedula
-            as="figcaption"
-            className="absolute -translate-x-full text-[24px] whitespace-nowrap md:text-[clamp(15px,1.2vw,19px)]"
-            style={{
-              // Right edge flush with the boat's stern (x ≈ 775).
-              left: "min(calc(50cqw + 235 * max(100cqw / 1080, 100cqh / 607)), calc(100cqw - 16px))",
-              top: "calc(50cqh + 110 * max(100cqw / 1080, 100cqh / 607))",
-            }}
-          >
-            Crucita, Ecuador. 2026
-          </Cedula>
       </figure>
       {/* Straddles the photo's bottom edge: shifted up by one line, and the
           type is filled with a hard red/black split after that same line, so
