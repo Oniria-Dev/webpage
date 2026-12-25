@@ -98,12 +98,12 @@ function ArgosPlan({ features }: GridProps) {
 }
 
 /* ── Oniric Studio: a contact sheet ─────────────────────────────────────────────────
-   The poster's film strip, cut and laid out: each feature a frame, paper and
+   The poster's film strip, cut and laid out: each feature a frame, white and
    sky blue in turn on maroon film, with the edge print of a negative. A grease pencil boxes
    the pick, and any frame you point at. Frames sit edge to edge, so each row
    reads as one strip at any width. */
 function OniricContactSheet({ product, features }: GridProps) {
-  const holes = "h-2.5 [background:repeating-linear-gradient(to_right,#ebe9e1_0_10px,transparent_10px_24px)]"
+  const holes = "h-2.5 [background:repeating-linear-gradient(to_right,#d8f1ff_0_10px,transparent_10px_24px)]"
 
   return (
     <ul role="list" className="grid gap-y-[clamp(24px,3vw,40px)] sm:grid-cols-2 lg:grid-cols-3">
@@ -112,11 +112,11 @@ function OniricContactSheet({ product, features }: GridProps) {
         return (
           <li key={feature.title} data-reveal className="group relative bg-[#7f0130] px-2 py-3">
             <div aria-hidden="true" className={holes} />
-            <p aria-hidden="true" className={cn(mark, "mt-2 flex justify-between px-1 text-[11px] tracking-widest text-[#ebe9e1]/75")}>
+            <p aria-hidden="true" className={cn(mark, "mt-2 flex justify-between px-1 text-[11px] tracking-widest text-[#d8f1ff]/75")}>
               <span>{product.code}</span>
               <span>▸ {i + 1}A</span>
             </p>
-            <div className={cn("mt-2 flex min-h-[clamp(220px,20vw,300px)] flex-col p-[clamp(20px,2.2vw,32px)]", "text-[#7f0130]", sky ? "bg-[#94daff]" : "bg-[#ebe9e1]")}>
+            <div className={cn("mt-2 flex min-h-[clamp(220px,20vw,300px)] flex-col p-[clamp(20px,2.2vw,32px)]", "text-[#7f0130]", sky ? "bg-[#94daff]" : "bg-white")}>
               <h3 className={cn(title, "mt-auto")}>{feature.title}</h3>
               <p className={body}>{feature.description}</p>
             </div>

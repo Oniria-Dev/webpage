@@ -1,7 +1,8 @@
 // Copy lives in messages/*.json under Products.items.<slug>
 // and each product's logo in public/products/<dir>/logo.svg.
 // `year` goes in the caption under its poster, after its category. `accent` is the product's spot ink
-// (the one its poster is printed in), used for the glow behind its logo. `links` lists where people can use or read it:
+// (the one its poster is printed in), used for the glow behind its logo, and
+// `paper` the stock that poster and its features are printed on. `links` lists where people can use or read it:
 // `site` is the product's web app, `store` its store listing, `github` its public repo
 // (only for open-source products). `code` is its inventory number and `stack` the line
 // over its poster on /products: data, not copy, so not translated.
@@ -14,6 +15,7 @@ export type Product = {
   dir: string
   year: number
   accent: string
+  paper: string
   openSource?: boolean
   links: ProductLinks
 }
@@ -26,6 +28,7 @@ export const products: readonly Product[] = [
     dir: "argos",
     year: 2026,
     accent: "#ea580c",
+    paper: "#ebe9e1",
     links: { site: "https://argos.oniric-labs.com" },
   },
   {
@@ -35,6 +38,7 @@ export const products: readonly Product[] = [
     dir: "oniric-studio",
     year: 2026,
     accent: "#7f0130",
+    paper: "#d8f1ff",
     links: { site: "https://studio.oniric-labs.com" },
   },
   {
@@ -44,6 +48,7 @@ export const products: readonly Product[] = [
     dir: "no-aio",
     year: 2026,
     accent: "#F43F5E",
+    paper: "#ebe9e1",
     openSource: true,
     links: {
       store: "https://chromewebstore.google.com/detail/kpjhhjiilfbfcceniodmogmjilefeeai",
