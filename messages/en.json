@@ -113,7 +113,6 @@
         "title": "<em>Our own ideas,</em> running as systems.",
         "intro": "Each product solves one concrete operations problem. We build them with the same method we use with our clients.",
         "view": "View product",
-        "next": "Next piece",
         "visit": "Visit {name}",
         "includes": {
             "title": "<em>From the screen</em> to daily work."
@@ -313,8 +312,7 @@
                     "AI Mode"
                 ],
                 "overview": "AI Overview"
-            },
-            "next": "The next piece, still in the works."
+            }
         }
     },
     "About": {

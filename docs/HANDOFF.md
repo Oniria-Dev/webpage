@@ -80,7 +80,7 @@ dependencias nativas. Se trabaja bloque por bloque y el dueño da el visto bueno
   - **Relevo:** el h1 y el título rojo del borde ocupan el mismo lugar abajo a la izquierda. El h1 se desvanece en cuanto la página deja el tope, que es cuando entra el título (`src/components/hero-title.tsx` y `useOffTop`). Lo decidió el dueño.
   - El h1 va en Imbue 700 abajo a la izquierda, sobre el agua y con el margen del logo, a `min(9vw, 14cqh)`; el tope por altura evita que toque el barco en pantallas anchas y bajas. En el móvil sube por encima del toggle.
   - Se agregó un degradado oscuro abajo, como el de arriba.
-  - `src/components/cedula.tsx` es la cédula roja compartida: una línea (`children`) o tres (`name` en negrita, `medium`, `origin`). Blanco sobre `#ED1C24` da 4.4:1, así que el texto va a 24px, o a 18.5px si es negrita. El hero ya la usa.
+  - `src/components/cedula.tsx` es la cédula roja compartida: una línea (`children`) o tres (`name` en negrita, `medium`, `origin`). Blanco sobre `#ED1C24` da 4.4:1, así que el texto va a 24px, o a 18.5px si es negrita. El hero la usó hasta el 2026-12-25, cuando el dueño pidió quitar "Crucita, Ecuador. 2026" de la home; sigue en Filosofía.
 - **#14 Sala de productos (hecho):**
   - `src/components/product-room.tsx` muestra cada producto a sangre y lo enlaza a su ficha. La cédula de tres líneas sube 32px sobre el borde de abajo de la imagen.
   - El medio de la cédula reutiliza la categoría del producto, más el año (`year` en `src/lib/products.ts`, 2026). El origen es "Quito, Ecuador".
@@ -140,9 +140,9 @@ dependencias nativas. Se trabaja bloque por bloque y el dueño da el visto bueno
 |---|---|---|
 | Header | `src/components/layout/site-header.tsx` | Lockup real de Oniria (isotipo + wordmark Geist SemiBold) impreso en **puntos halftone interactivos**, en blanco y con la bolita en rojo `#ED1C24`. Ancho `clamp(230px,25vw,420px)`. Menú arriba a la derecha en Imbue con guiones en negrilla: `Productos - ¿Qué hacemos? - Nosotros - “Filosofía”`. |
 | Menú móvil | `src/components/layout/mobile-menu.tsx` | Hamburguesa por debajo de 768px y panel negro a pantalla completa. **Primera versión**: el diseño final está pendiente. |
-| Hero | `src/app/[locale]/page.tsx` | Foto de Crucita (`public/images/crucita-hero.webp`, recorte de `crucita.webp`), nítida y con degradado oscuro arriba. h1 centrado en Inter Tight: "La IA es el océano. / Nosotros, el barco." Pie "Crucita, Ecuador. 2026" en una caja roja, alineada a la derecha bajo el barco (posicionada con unidades de container query según el `object-cover`). |
+| Hero | `src/app/[locale]/page.tsx` | Foto de Crucita (`public/images/crucita-hero.webp`, recorte de `crucita.webp`), nítida y con degradado oscuro arriba. h1 centrado en Inter Tight: "La IA es el océano. / Nosotros, el barco." Sin pie de foto (el dueño lo quitó el 2026-12-25). |
 | Título | `src/components/scramble-title.tsx` | "La potencia latinoamericana de la tecnología cool y a lo grande." en Instrument Serif con negrita sintética. Va **montado sobre el borde de la foto**: la mitad de arriba en rojo y la de abajo en negro (`background-clip:text`). Está oculto arriba del todo; al hacer scroll sube y **baraja sus letras 0.5 s**, y al volver arriba desaparece. **El usuario quiere cambiar este copy** porque "no es tan profesional". |
-| Productos | `src/components/product-index.tsx` | Lista sobre campo negro, inspirada en *Interactive List Preview* (hyperiux, 21st.dev) y hecha en CSS: nombre en Imbue grande con categoría y año al lado; con ratón, una barra blanca va a la fila (hover o foco) y la primera captura se abre desde el centro en `mix-blend-mode: difference`. En táctil cada captura va bajo su fila. Cierra con "Siguiente pieza", sin enlace. La sala a sangre (#14) sigue solo en `/products`. Oniric ya tiene 4 capturas de la app (cuenta demo, con "0 créditos" en Inicio). |
+| Productos | `src/components/product-index.tsx` | Lista sobre campo negro, inspirada en *Interactive List Preview* (hyperiux, 21st.dev) y hecha en CSS: nombre en Imbue grande con categoría y año al lado; con ratón, una barra blanca va a la fila (hover o foco) y la primera captura se abre desde el centro en `mix-blend-mode: difference`. En táctil cada captura va bajo su fila. Termina en el último producto; "Siguiente pieza" se quitó el 2026-12-25. La sala a sangre (#14) sigue solo en `/products`. Oniric ya tiene 4 capturas de la app (cuenta demo, con "0 créditos" en Inicio). |
 | ¿Qué hacemos? | `src/app/[locale]/page.tsx` | Ancla `que-hacemos`. Los tres servicios de `Home.what`: el nombre en Imbue grande y al lado la descripción y "Por ejemplo". |
 | Adelanto de Filosofía | `src/app/[locale]/page.tsx` | Las creencias 2, 3 y 7 en Imbue 400 grande y un enlace a `/philosophy`. |
 | Cierre | `src/app/[locale]/page.tsx` | Campo negro con una línea enorme (hueco `[COPY]`) y el email; todo es un mailto. |
@@ -199,7 +199,7 @@ dependencias nativas. Se trabaja bloque por bloque y el dueño da el visto bueno
 - **Toggle:** minúsculas, con slash y solo rojo. Abajo a la derecha. Sin ciclo de colores de Paint (se descartó).
 - **Foto:** **nítida**. Se probó pixelada (completa y solo el barco) y se descartó.
 - **Título:** en texto plano, no en puntos (se probó con puntos y se descartó). Con el split rojo/negro y la animación de aparición.
-- **Pie de foto:** caja roja, alineada a la derecha bajo el barco.
+- **Pie de foto:** el hero va sin pie (antes, caja roja bajo el barco).
 - **Footer:** sin "Del sueño al sistema" (el usuario lo detesta) y sin "S.A.S".
 - **Referencias:**
   - Sí: MSCHF, Teenage Engineering, Locomotive, Rauno Freiberg y basement.studio (por el modo machine).

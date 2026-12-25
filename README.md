@@ -30,17 +30,31 @@ pnpm lint && pnpm typecheck && pnpm build
 
 # Deployment
 
-Production is **Vercel**, deployed automatically from `main` by Vercel's GitHub integration.
+Production is **Vercel**, deployed from `main` by the `Deploy to Production` job in
+`.github/workflows/ci.yml`, only after `Quality Checks` passes.
 DNS lives at Cloudflare in DNS-only mode (grey cloud) — Cloudflare does not proxy this site, so
 caching and TLS are Vercel's.
 
 | Trigger | Result |
 | --- | --- |
-| Open a PR against `main` | `CI / Quality Checks` runs lint + typecheck + build, and Vercel posts a preview URL on the PR |
-| Merge to `main` | Vercel deploys to production at `www.oniric-labs.com` |
+| Open a PR against `main` | `CI / Quality Checks` runs lint + typecheck + build. Nothing is deployed |
+| Merge to `main` | The same checks, then a production deploy to `www.oniric-labs.com` |
+| Run the `CI` workflow by hand from `main` | Same as a merge: checks, then redeploy |
 
 `CI / Quality Checks` is a required check, so a red build blocks the merge. Push straight to `main`
 and you bypass it — use a PR.
+
+**Setup (once):** the deploy job needs three repository secrets (GitHub → Settings → Secrets and
+variables → Actions), and fails naming the missing one:
+
+| Secret | Where to find it |
+| --- | --- |
+| `VERCEL_TOKEN` | Vercel → Account Settings → Tokens |
+| `VERCEL_ORG_ID` | Vercel → team Settings → General → Team ID |
+| `VERCEL_PROJECT_ID` | Vercel → the project → Settings → General → Project ID |
+
+`vercel.json` turns off Vercel's own Git deploys of `main`, so production never deploys twice.
+Reconnecting the repo in Vercel (project → Settings → Git) brings back PR preview URLs.
 
 **Environment variables:** none. The site is static content; the contact form and its n8n webhook were removed in the 2026 redesign.
 

@@ -4,7 +4,7 @@ import * as React from "react"
 import { useTranslations } from "next-intl"
 
 import { Link } from "@/src/i18n/navigation"
-import { NextArt, ProductArt } from "@/src/components/product/product-art"
+import { ProductArt } from "@/src/components/product/product-art"
 import { ProductLogo } from "@/src/components/product/product-logo"
 import { products } from "@/src/lib/products"
 
@@ -15,8 +15,7 @@ const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]"
  * mouse, a white bar slides to the row under the pointer or focus and the stage
  * opens that product's poster from its centre; at rest the stage shows the
  * first one, so the field is never empty. On touch, or on a narrow screen,
- * each poster sits under its row. The last row is the piece still to come.
- * Each row carries its inventory code.
+ * each poster sits under its row. Each row carries its inventory code.
  */
 export function ProductIndex() {
   const t = useTranslations("Products")
@@ -86,18 +85,6 @@ export function ProductIndex() {
               </li>
             )
           })}
-          <li
-            data-reveal
-            data-active={active === products.length || undefined}
-            className="transition-colors duration-300 pointer-fine:data-active:text-[#0a0a0b]"
-            onMouseEnter={enter(products.length)}
-          >
-            <p className={`flex flex-col gap-2 py-[clamp(14px,1.8vw,28px)] ${gutter}`}>
-              {/* shortcut: assumes codes run ONI-001, ONI-002… in order; give it real data if they ever skip. */}
-              <span className="font-label text-[clamp(13px,1vw,15px)] opacity-60">ONI-{String(products.length + 1).padStart(3, "0")}</span>
-              <span className="font-label text-[clamp(32px,4.6vw,80px)] leading-none font-medium [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_currentColor]">{t("next")}</span>
-            </p>
-          </li>
         </ul>
       </div>
 
@@ -106,7 +93,6 @@ export function ProductIndex() {
         <div className="sticky top-[max(24px,calc(50vh-15vw))]">
           <div ref={stage} className="relative aspect-[16/10] translate-x-(--x) translate-y-(--y) transition-transform duration-300 ease-out motion-reduce:translate-none">
             {products.map((product, i) => panel(i, <ProductArt product={product} />, product.slug))}
-            {panel(products.length, <NextArt />, "next")}
           </div>
         </div>
       </div>
