@@ -78,9 +78,11 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {/* What it does, printed on the poster's paper. */}
-      <Section title={t.rich("includes.title", plain)} className="mt-[clamp(120px,14vw,220px)] bg-[#ebe9e1]">
-        <FeatureGrid product={product} features={t.raw(`${item}.features`) as Feature[]} />
-      </Section>
+      <div className="mt-[clamp(120px,14vw,220px)]" style={{ backgroundColor: product.paper }}>
+        <Section title={t.rich("includes.title", plain)}>
+          <FeatureGrid product={product} features={t.raw(`${item}.features`) as Feature[]} />
+        </Section>
+      </div>
       <RevealOnScroll />
     </main>
   );

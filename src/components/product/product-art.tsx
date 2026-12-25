@@ -30,9 +30,10 @@ export function ProductArt({ product, className }: { product: Product; className
 }
 
 /* All three are printed the same way, after Swissted: bone paper (#ebe9e1),
-   black ink (#0a0a0b) and one spot ink per product, flat. No gradients, blur
-   or shadows; tints of an ink stand in for a screen. The big word is always
-   in the spot ink. */
+   black ink (#0a0a0b) and one spot ink per product, flat. Oniric Studio is the
+   exception: its two brand inks replace the black, on a tint of its own. No gradients, blur or
+   shadows; tints of an ink stand in for a screen. The big word is always in
+   the spot ink. */
 
 /* ── Argos Suite ─────────────────────────────────────────────────────────────
    Spot ink: orange. A Swiss grid; the client and pet record sits at the
@@ -90,63 +91,66 @@ function ArgosArt({ t, product }: ArtProps) {
 }
 
 /* ── Oniric Studio ──────────────────────────────────────────────────────────────────
-   Spot ink: violet. A one-line prompt on the left, a film strip running
-   behind, and the finished vertical ad on the right. */
+   Two inks, the product's own: maroon (#7f0130) for everything drawn, in
+   place of black, and sky blue (#94daff) for the flat areas, on
+   a pale tint of the sky (its --tint) with white for the blanks. A one-line
+   prompt on the left, a film strip running behind, and the finished vertical
+   ad on the right. */
 function OniricArt({ t }: ArtProps) {
   const steps = t.raw("oniric-studio.steps") as string[]
-  const holes = "absolute inset-x-0 h-[0.8cqw] [background:repeating-linear-gradient(to_right,#ebe9e1_0_1cqw,transparent_1cqw_2.4cqw)]"
+  const holes = "absolute inset-x-0 h-[0.8cqw] [background:repeating-linear-gradient(to_right,#d8f1ff_0_1cqw,transparent_1cqw_2.4cqw)]"
 
   return (
-    <div className="absolute inset-0 bg-[#ebe9e1] text-[#0a0a0b]">
-      {/* Two flat discs of the spot ink, one overprinting the other. */}
-      <div className="absolute top-[-12cqw] left-[-8cqw] size-[40cqw] rounded-full bg-[#765ba7]/20" />
-      <div className="absolute top-[-4cqw] left-[56cqw] size-[48cqw] rounded-full border-[0.25cqw] border-[#765ba7]" />
+    <div className="absolute inset-0 bg-[#d8f1ff] text-[#7f0130]">
+      {/* A flat disc of the sky ink and a maroon ring. */}
+      <div className="absolute top-[-12cqw] left-[-8cqw] size-[40cqw] rounded-full bg-[#94daff]" />
+      <div className="absolute top-[-4cqw] left-[56cqw] size-[48cqw] rounded-full border-[0.25cqw] border-[#7f0130]" />
 
-      {/* Film strip, tilted, running right to left: blank frames and violet ones. */}
-      <div className="absolute top-[30cqw] left-[-10cqw] w-[130cqw] -rotate-6 overflow-hidden bg-[#0a0a0b] py-[1.6cqw]">
+      {/* Film strip, tilted, running right to left: blank frames and sky ones. */}
+      <div className="absolute top-[30cqw] left-[-10cqw] w-[130cqw] -rotate-6 overflow-hidden bg-[#7f0130] py-[1.6cqw]">
         <div className={cn(holes, "top-[0.4cqw]")} />
         <div className={cn(holes, "bottom-[0.4cqw]")} />
         <div className="animate-strip flex w-max gap-[1.2cqw]">
           {[...Array(20)].map((_, i) => (
-            <div key={i} className={cn("aspect-video w-[15cqw] shrink-0", i % 2 ? "bg-[#ebe9e1]" : "bg-[#765ba7]")} />
+            <div key={i} className={cn("aspect-video w-[15cqw] shrink-0", i % 2 ? "bg-white" : "bg-[#94daff]")} />
           ))}
         </div>
       </div>
 
       {/* The prompt and the three steps. */}
       <div className="absolute top-[6cqw] left-[5cqw] flex max-w-[48cqw] flex-col gap-[1.8cqw]">
-        <p className="flex w-fit items-center gap-[1cqw] rounded-full border-[0.18cqw] border-[#0a0a0b] bg-[#ebe9e1] px-[2cqw] py-[1.1cqw] text-[1.7cqw]">
-          <span className="text-[#765ba7]">✦</span>
+        <p className="flex w-fit items-center gap-[1cqw] rounded-full border-[0.18cqw] border-[#7f0130] bg-white px-[2cqw] py-[1.1cqw] text-[1.7cqw]">
+          <span className="text-[#7f0130]">✦</span>
           {t("oniric-studio.prompt")}
-          <span className="animate-caret h-[2cqw] w-[0.18cqw] bg-[#0a0a0b]" />
+          <span className="animate-caret h-[2cqw] w-[0.18cqw] bg-[#7f0130]" />
         </p>
         <ol className="flex items-center gap-[1.2cqw] text-[1.5cqw]">
           {steps.map((step, i) => (
             <li key={step} className="flex items-center gap-[1.2cqw]">
               <span className="flex items-center gap-[0.7cqw]">
-                <span className="grid size-[2.4cqw] place-items-center rounded-full border-[0.15cqw] border-[#0a0a0b] text-[1.2cqw] tabular-nums">{i + 1}</span>
+                <span className="grid size-[2.4cqw] place-items-center rounded-full border-[0.15cqw] border-[#7f0130] text-[1.2cqw] tabular-nums">{i + 1}</span>
                 {step}
               </span>
-              {i < steps.length - 1 && <span className="h-[0.15cqw] w-[3cqw] bg-[#0a0a0b]" />}
+              {i < steps.length - 1 && <span className="h-[0.15cqw] w-[3cqw] bg-[#7f0130]" />}
             </li>
           ))}
         </ol>
       </div>
 
-      <p className="font-editorial absolute bottom-[-4.3cqw] left-[3cqw] text-[22cqw] leading-none whitespace-nowrap font-bold text-[#765ba7]">Oniric Studio</p>
+      <p className="font-editorial absolute bottom-[-4.3cqw] left-[3cqw] text-[22cqw] leading-none whitespace-nowrap font-bold text-[#7f0130]">Oniric Studio</p>
 
       {/* The finished ad, upright like a phone story, with the logo's ring and spark. */}
-      <div className="absolute top-[5cqw] left-[67cqw] aspect-[9/16] w-[22cqw] rotate-3 overflow-hidden rounded-[2.2cqw] border-[0.25cqw] border-[#0a0a0b] bg-[#765ba7] text-[#ebe9e1]">
-        <span className="absolute top-[1.6cqw] left-[1.6cqw] rounded-full bg-[#0a0a0b] px-[1cqw] py-[0.35cqw] text-[1cqw] font-semibold tracking-[0.08em] uppercase">{t("oniric-studio.ad")}</span>
-        <svg viewBox="4 3 18 17" className="animate-logo-float absolute top-[11cqw] left-1/2 size-[8cqw] -translate-x-1/2">
+      <div className="absolute top-[5cqw] left-[67cqw] aspect-[9/16] w-[22cqw] rotate-3 overflow-hidden rounded-[2.2cqw] border-[0.25cqw] border-[#7f0130] bg-[#94daff] text-[#7f0130]">
+        <span className="absolute top-[1.6cqw] left-[1.6cqw] rounded-full bg-[#7f0130] px-[1cqw] py-[0.35cqw] text-[1cqw] font-semibold tracking-[0.08em] text-white uppercase">{t("oniric-studio.ad")}</span>
+        <svg viewBox="3 3 19 18" className="animate-logo-float absolute top-[11cqw] left-1/2 size-[8cqw] -translate-x-1/2">
           <circle cx="11" cy="13" r="6" fill="none" stroke="currentColor" strokeWidth="2.6" />
           <path d="M18.5 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" />
         </svg>
         <div className="absolute inset-x-[1.8cqw] bottom-[2.2cqw]">
           <p className="font-editorial text-[3.2cqw] leading-[0.95] font-bold">{t("oniric-studio.caption")}</p>
           <p className="mt-[0.5cqw] text-[1.2cqw] opacity-85">{t("oniric-studio.business")}</p>
-          <div className="mt-[1.2cqw] h-[0.4cqw] overflow-hidden rounded-full bg-[#0a0a0b]/30">
-            <div className="animate-progress h-full origin-left rounded-full bg-[#0a0a0b]" />
+          <div className="mt-[1.2cqw] h-[0.4cqw] overflow-hidden rounded-full bg-[#7f0130]/30">
+            <div className="animate-progress h-full origin-left rounded-full bg-[#7f0130]" />
           </div>
         </div>
       </div>

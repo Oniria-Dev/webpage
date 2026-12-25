@@ -137,8 +137,8 @@ export function MachineView() {
           </a>
         </Row>
         <Row label={m("fields.instagram")}>
-          <a href="https://www.instagram.com/oniriclabs" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-            @oniriclabs
+          <a href="https://www.instagram.com/oniriclabs.ai" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            @oniriclabs.ai
           </a>
         </Row>
         <Row label={m("fields.signature")}>{nav("signature")}</Row>

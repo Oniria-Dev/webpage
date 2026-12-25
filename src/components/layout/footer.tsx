@@ -34,7 +34,7 @@ function Footer() {
               info@oniric-labs.com
             </a>
             <a
-              href="https://www.instagram.com/oniriclabs"
+              href="https://www.instagram.com/oniriclabs.ai"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}
