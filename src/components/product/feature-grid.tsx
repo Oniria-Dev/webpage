@@ -10,7 +10,7 @@ export type Feature = { title: string; description: string }
 type GridProps = { product: Product; features: Feature[] }
 
 /* Each product's features drawn as an object from its own world, printed like
-   its poster (product-art.tsx): bone paper, black ink and its one spot ink.
+   its poster (product-art.tsx), in the same paper and inks.
    The features come in the order of messages/*.json, so each drawing places
    them by index. */
 
@@ -99,7 +99,7 @@ function ArgosPlan({ features }: GridProps) {
 
 /* ── Oniric Studio: a contact sheet ─────────────────────────────────────────────────
    The poster's film strip, cut and laid out: each feature a frame, paper and
-   violet in turn, with the edge print of a negative. A grease pencil boxes
+   sky blue in turn on maroon film, with the edge print of a negative. A grease pencil boxes
    the pick, and any frame you point at. Frames sit edge to edge, so each row
    reads as one strip at any width. */
 function OniricContactSheet({ product, features }: GridProps) {
@@ -108,24 +108,23 @@ function OniricContactSheet({ product, features }: GridProps) {
   return (
     <ul role="list" className="grid gap-y-[clamp(24px,3vw,40px)] sm:grid-cols-2 lg:grid-cols-3">
       {features.map((feature, i) => {
-        const violet = i % 2 === 1
+        const sky = i % 2 === 1
         return (
-          <li key={feature.title} data-reveal className="group relative bg-[#0a0a0b] px-2 py-3">
+          <li key={feature.title} data-reveal className="group relative bg-[#7f0130] px-2 py-3">
             <div aria-hidden="true" className={holes} />
-            <p aria-hidden="true" className={cn(mark, "mt-2 flex justify-between px-1 text-[11px] tracking-widest text-[#ebe9e1]/60")}>
+            <p aria-hidden="true" className={cn(mark, "mt-2 flex justify-between px-1 text-[11px] tracking-widest text-[#ebe9e1]/75")}>
               <span>{product.code}</span>
               <span>▸ {i + 1}A</span>
             </p>
-            <div className={cn("mt-2 flex min-h-[clamp(220px,20vw,300px)] flex-col p-[clamp(20px,2.2vw,32px)]", violet ? "bg-[#765ba7] text-[#ebe9e1]" : "bg-[#ebe9e1] text-[#0a0a0b]")}>
+            <div className={cn("mt-2 flex min-h-[clamp(220px,20vw,300px)] flex-col p-[clamp(20px,2.2vw,32px)]", "text-[#7f0130]", sky ? "bg-[#94daff]" : "bg-[#ebe9e1]")}>
               <h3 className={cn(title, "mt-auto")}>{feature.title}</h3>
-              <p className={cn(body, "opacity-75")}>{feature.description}</p>
+              <p className={body}>{feature.description}</p>
             </div>
             <div aria-hidden="true" className={cn(holes, "mt-3")} />
             <span
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute inset-x-0.5 top-12 bottom-6 -rotate-1 rounded-[14px_26px_18px_30px] border-[3px] transition-opacity duration-300",
-                violet ? "border-[#ebe9e1]" : "border-[#765ba7]",
+                "pointer-events-none absolute inset-x-4 top-14 bottom-9 -rotate-1 rounded-[14px_26px_18px_30px] border-[3px] border-[#7f0130] transition-opacity duration-300",
                 i === 0 ? "opacity-100" : "opacity-0 group-hover:opacity-100",
               )}
             />
