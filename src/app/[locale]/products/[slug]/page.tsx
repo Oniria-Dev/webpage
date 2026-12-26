@@ -11,7 +11,7 @@ import { FeatureGrid, type Feature } from "../../../../components/product/featur
 import { RevealOnScroll } from "../../../../components/reveal-on-scroll";
 import { Section, plain } from "../../../../components/section";
 import { products } from "../../../../lib/products";
-import { pageMetadata } from "../../../../lib/seo";
+import { pageMetadata, snippet } from "../../../../lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `/products/${slug}`,
-    title: t('name'),
-    description: t('tagline'),
+    title: `${t('name')}: ${t('category')}`,
+    description: snippet(t('description')),
   });
 }
 

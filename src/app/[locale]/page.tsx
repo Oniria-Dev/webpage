@@ -48,7 +48,7 @@ export default function LandingPage({ params }: { params: Promise<{ locale: stri
       <figure className="relative h-dvh w-full overflow-hidden bg-[#0a0a0b] [container-type:size]">
           <Image
             src={heroPhoto}
-            alt="A small boat alone on a glittering sea off Crucita, Ecuador"
+            alt={t("photoAlt")}
             fill
             priority
             sizes="100vw"

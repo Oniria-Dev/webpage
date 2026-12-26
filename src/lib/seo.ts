@@ -22,6 +22,9 @@ export const languages = (path: string) => ({
   "x-default": `${SITE_URL}${path || "/"}`,
 });
 
+/** The leading whole sentences that fit in a search result (about 160 characters). */
+export const snippet = (text: string) => text.match(/^.{1,159}[.!?](?=\s|$)/)?.[0] ?? text;
+
 /** A page's metadata. Next replaces `openGraph` and `alternates` whole instead of
  *  merging them with the layout's, so each page needs its own full set. */
 export function pageMetadata({ locale, path, title, description }: {
