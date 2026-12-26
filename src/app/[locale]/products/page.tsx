@@ -6,6 +6,7 @@ import { ProductLogo } from "../../../components/product/product-logo";
 import { products } from "../../../lib/products";
 import { em } from "../../../components/section";
 import { RevealOnScroll } from "../../../components/reveal-on-scroll";
+import { pageMetadata } from "../../../lib/seo";
 
 export async function generateMetadata({
   params
@@ -16,10 +17,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Products.Metadata' });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/products",
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
 export default function ProductsPage() {

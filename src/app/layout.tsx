@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '../lib/seo';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://oniric-labs.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Oniric Labs',
     template: '%s | Oniric Labs',

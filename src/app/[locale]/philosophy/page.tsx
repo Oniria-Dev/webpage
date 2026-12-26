@@ -6,6 +6,7 @@ import Image from "next/image";
 import photo from "@/public/images/crucita.webp";
 import { Cedula } from "@/src/components/cedula";
 import { RevealOnScroll } from "@/src/components/reveal-on-scroll";
+import { pageMetadata } from "@/src/lib/seo";
 
 type Item = { title: string; description: string };
 
@@ -18,10 +19,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Philosophy.Metadata' });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/philosophy",
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
 // The manifesto: seven beliefs set large, each with its explanation beside it.

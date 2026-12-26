@@ -10,6 +10,7 @@ import { HeroTitle } from "@/src/components/hero-title";
 import { RevealOnScroll } from "@/src/components/reveal-on-scroll";
 import { Link } from "@/src/i18n/navigation";
 import { people } from "@/src/lib/people";
+import { pageMetadata, organization } from "@/src/lib/seo";
 
 
 export async function generateMetadata({
@@ -21,10 +22,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Home.Metadata' });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "",
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
 // The header and mode toggle live in the layout; the header sits over the hero.
@@ -39,6 +42,7 @@ export default function LandingPage() {
 
   return (
     <main className="min-h-dvh bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
       <figure className="relative h-dvh w-full overflow-hidden bg-[#0a0a0b] [container-type:size]">
           <Image
             src={heroPhoto}

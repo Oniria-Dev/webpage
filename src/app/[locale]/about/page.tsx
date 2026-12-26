@@ -13,6 +13,7 @@ import { Dreamcatcher } from "@/src/components/dreamcatcher";
 import { RevealOnScroll } from "@/src/components/reveal-on-scroll";
 import { Section, plain } from "@/src/components/section";
 import { cn } from "@/src/lib/utils";
+import { pageMetadata } from "@/src/lib/seo";
 
 type Item = { title: string; description: string };
 type Archive = { title: string; medium: string; author: string; credit: string; alt: string };
@@ -37,10 +38,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'About.Metadata' });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/about",
     title: t('title'),
     description: t('description'),
-  };
+  });
 }
 
 /** An archive picture's Cedula and, under it, the credit that links to its source. */
