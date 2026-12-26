@@ -2,7 +2,7 @@ import { useId } from "react";
 
 // Isotipo copied from brand/Oniria Manual de Marca.html. The Oniric wordmark keeps that manual's
 // outlines and specs: Geist SemiBold at 64px, and LABS in Geist Mono Medium at 11.5px. Do not retype it.
-// currentColor draws the mark, --dot (globals.css) colours the idea: the brand red.
+// currentColor draws the mark, --dot (globals.css) colours the idea: Cobre.
 type Props = React.SVGProps<SVGSVGElement>;
 
 export function Isotipo(props: Props) {

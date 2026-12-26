@@ -86,7 +86,7 @@ export function HalftoneMark({
   source,
   label,
   ink = "#0a0a0b",
-  accent = "#ED1C24",
+  accent = "#A65C24",
   warm = "#c2361c",
   split,
   dotGap = 4,

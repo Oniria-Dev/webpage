@@ -34,7 +34,7 @@ function Banner() {
       {["ONIRIC", "LABS"].map((word) => (
         <div key={word} className="flex gap-[1ch]">
           {Array.from(word).map((ch, i) => (
-            <pre key={i} className={ch === "O" ? "text-[#ED1C24]" : undefined}>
+            <pre key={i} className={ch === "O" ? "text-[#E9A06A]" : undefined}>
               {GLYPHS[ch].join("\n")}
             </pre>
           ))}
