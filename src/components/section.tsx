@@ -21,7 +21,7 @@ export function Section({ id, title, intro, className, children }: Props) {
       id={id}
       className={cn("scroll-mt-20 px-[calc(clamp(4px,1.5vw,16px)+24px)] py-[clamp(60px,7.5vw,110px)]", className)}
     >
-      <h2 data-reveal className="font-editorial text-[clamp(34px,5vw,88px)] leading-[0.98] font-bold tracking-normal">
+      <h2 data-reveal className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(34px,5vw,88px))] leading-[0.98] font-bold tracking-normal">
         {title}
       </h2>
       {intro && <p data-reveal className="mt-6 max-w-[60ch] text-[clamp(18px,1.5vw,22px)] leading-snug">{intro}</p>}

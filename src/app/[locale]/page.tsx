@@ -58,7 +58,7 @@ export default function LandingPage() {
               photo's height too, so on wide, short screens it stays below the
               boat. From md up its bottom margin matches the left one (the mode
               toggle is far to its right); on a phone it rises above the toggle. */}
-          <HeroTitle className="font-editorial absolute bottom-24 left-0 px-[calc(clamp(4px,1.5vw,16px)+24px)] text-[clamp(44px,min(9vw,14cqh),150px)] leading-[0.95] font-bold tracking-normal text-white md:bottom-[calc(clamp(4px,1.5vw,16px)+24px)]">
+          <HeroTitle className="font-editorial absolute bottom-24 left-0 px-[calc(clamp(4px,1.5vw,16px)+24px)] text-[length:calc(var(--editorial-scale,1)*clamp(44px,min(9vw,14cqh),150px))] leading-[0.95] font-bold tracking-normal text-white md:bottom-[calc(clamp(4px,1.5vw,16px)+24px)]">
             <span className="block">{t("line1")}</span>
             <span className="block">{t("line2")}</span>
           </HeroTitle>
@@ -90,7 +90,7 @@ export default function LandingPage() {
         <h2
           id="que-hacemos-title"
           data-reveal
-          className="font-editorial text-[clamp(44px,6.4vw,112px)] leading-[0.98] font-bold tracking-normal"
+          className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(44px,6.4vw,112px))] leading-[0.98] font-bold tracking-normal"
         >
           {nav("services")}
         </h2>
@@ -99,7 +99,7 @@ export default function LandingPage() {
             <li key={item.title} className="grid gap-4 md:grid-cols-12 md:gap-x-8">
               <h3
                 data-reveal
-                className="font-editorial text-[clamp(36px,4vw,64px)] leading-none font-bold tracking-normal md:col-span-6"
+                className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(36px,4vw,64px))] leading-none font-bold tracking-normal md:col-span-6"
               >
                 {item.title}
               </h3>
@@ -124,7 +124,7 @@ export default function LandingPage() {
             <li
               key={i}
               data-reveal
-              className="font-editorial text-[clamp(36px,5.6vw,96px)] leading-none tracking-normal"
+              className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(36px,5.6vw,96px))] leading-none tracking-normal"
             >
               {beliefs[i].title}
             </li>
@@ -133,7 +133,7 @@ export default function LandingPage() {
         <p data-reveal className="mt-[clamp(40px,5vw,80px)]">
           <Link
             href="/philosophy"
-            className="font-editorial text-[clamp(20px,1.8vw,28px)] underline decoration-1 underline-offset-[6px] transition-opacity hover:opacity-55 active:opacity-55"
+            className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(20px,1.8vw,28px))] underline decoration-1 underline-offset-[6px] transition-opacity hover:opacity-55 active:opacity-55"
           >
             “{nav("philosophy")}” →
           </Link>
@@ -149,7 +149,7 @@ export default function LandingPage() {
         <h2
           id="people-title"
           data-reveal
-          className="font-editorial text-[clamp(44px,6.4vw,112px)] leading-[0.98] font-bold tracking-normal"
+          className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(44px,6.4vw,112px))] leading-[0.98] font-bold tracking-normal"
         >
           {home("people.title")}
         </h2>
@@ -160,7 +160,7 @@ export default function LandingPage() {
                 href={`/people#${person.slug}`}
                 className="grid items-baseline gap-x-8 gap-y-2 transition-opacity hover:opacity-55 active:opacity-55 md:grid-cols-12"
               >
-                <span className="font-editorial text-[clamp(36px,5.6vw,96px)] leading-none tracking-normal md:col-span-8">
+                <span className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(36px,5.6vw,96px))] leading-none tracking-normal md:col-span-8">
                   {team(`items.${person.slug}.name`)}
                 </span>
                 <span className="text-[clamp(18px,1.5vw,22px)] leading-snug md:col-span-4">
@@ -173,7 +173,7 @@ export default function LandingPage() {
         <p data-reveal className="mt-[clamp(40px,5vw,80px)]">
           <Link
             href="/people"
-            className="font-editorial text-[clamp(20px,1.8vw,28px)] underline decoration-1 underline-offset-[6px] transition-opacity hover:opacity-55 active:opacity-55"
+            className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(20px,1.8vw,28px))] underline decoration-1 underline-offset-[6px] transition-opacity hover:opacity-55 active:opacity-55"
           >
             {home("people.more")} →
           </Link>
@@ -188,7 +188,7 @@ export default function LandingPage() {
         >
           <span
             data-reveal
-            className="font-editorial block text-[clamp(40px,8vw,140px)] md:max-w-[16ch] leading-[0.95] font-bold tracking-normal"
+            className="font-editorial block text-[length:calc(var(--editorial-scale,1)*clamp(40px,8vw,140px))] md:max-w-[16ch] leading-[0.95] font-bold tracking-normal"
           >
             {home("contact.title")}
           </span>

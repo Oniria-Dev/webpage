@@ -34,7 +34,7 @@ export default function PeoplePage() {
   return (
     <main className="bg-white pt-[clamp(32px,5vw,80px)] text-[#0a0a0b]">
       <div className={gutter}>
-        <h1 className="font-editorial text-[clamp(44px,6.4vw,112px)] leading-[0.98] font-bold tracking-normal">
+        <h1 className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(44px,6.4vw,112px))] leading-[0.98] font-bold tracking-normal">
           {t.rich("title", plain)}
         </h1>
         <p className="mt-8 max-w-[52ch] text-[clamp(18px,1.5vw,22px)] leading-snug">{t("lead")}</p>
@@ -50,7 +50,7 @@ export default function PeoplePage() {
                   <h2
                     id={`${person.slug}-name`}
                     data-reveal
-                    className="font-editorial text-[clamp(44px,8vw,140px)] leading-[0.95] font-bold tracking-normal"
+                    className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(44px,8vw,140px))] leading-[0.95] font-bold tracking-normal"
                   >
                     {t(`items.${person.slug}.name`)}
                   </h2>
@@ -80,7 +80,7 @@ export default function PeoplePage() {
                     const external = work.href.startsWith("http");
                     const body = (
                       <>
-                        <span className="font-editorial col-span-12 text-[clamp(30px,4.4vw,76px)] leading-[0.98] font-bold md:col-span-6">
+                        <span className="font-editorial col-span-12 text-[length:calc(var(--editorial-scale,1)*clamp(30px,4.4vw,76px))] leading-[0.98] font-bold md:col-span-6">
                           {t(`works.${slug}.name`)}
                         </span>
                         <span className="col-span-12 text-[clamp(17px,1.3vw,19px)] leading-snug md:col-span-6">
@@ -122,7 +122,7 @@ export default function PeoplePage() {
         >
           <span
             data-reveal
-            className="font-editorial block text-[clamp(40px,7vw,120px)] leading-[0.95] font-bold tracking-normal md:max-w-[18ch]"
+            className="font-editorial block text-[length:calc(var(--editorial-scale,1)*clamp(40px,7vw,120px))] leading-[0.95] font-bold tracking-normal md:max-w-[18ch]"
           >
             {t("contact")}
           </span>

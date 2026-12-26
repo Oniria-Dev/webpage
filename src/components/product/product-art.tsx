@@ -46,7 +46,7 @@ function ArgosArt({ t, product }: ArtProps) {
     <div className="absolute inset-0 bg-[#ebe9e1] text-[#0a0a0b]">
       <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,#0a0a0b_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0b_1px,transparent_1px)] [background-size:6.25cqw_6.25cqw]" />
 
-      <p className="font-editorial absolute bottom-[-6.5cqw] left-[3cqw] text-[31cqw] leading-none font-bold tracking-[-0.01em] text-[#ea580c]">Argos</p>
+      <p className="font-poster absolute bottom-[-6.5cqw] left-[3cqw] text-[31cqw] leading-none font-bold tracking-[-0.01em] text-[#ea580c]">Argos</p>
 
       {/* The orbit: 46cqw across, centred at (69, 27). */}
       <div className="absolute top-[4cqw] left-[46cqw] size-[46cqw]">
@@ -68,7 +68,7 @@ function ArgosArt({ t, product }: ArtProps) {
             <Image src={`/products/${product.dir}/logo.svg`} alt="" width={64} height={64} unoptimized className="size-[4.4cqw]" />
             <div className="min-w-0">
               <p className="text-[1.05cqw] font-semibold tracking-[0.08em] uppercase opacity-60">{t("argos-suite.record")}</p>
-              <p className="font-editorial text-[3.4cqw] leading-none font-bold">{t("argos-suite.pet")}</p>
+              <p className="font-poster text-[3.4cqw] leading-none font-bold">{t("argos-suite.pet")}</p>
             </div>
           </div>
           <p className="mt-[0.6cqw] text-[1.25cqw] opacity-70">{t("argos-suite.breed")}</p>
@@ -137,7 +137,7 @@ function OniricArt({ t }: ArtProps) {
         </ol>
       </div>
 
-      <p className="font-editorial absolute bottom-[-4.3cqw] left-[3cqw] text-[22cqw] leading-none whitespace-nowrap font-bold text-[#7f0130]">Oniric Studio</p>
+      <p className="font-poster absolute bottom-[-4.3cqw] left-[3cqw] text-[22cqw] leading-none whitespace-nowrap font-bold text-[#7f0130]">Oniric Studio</p>
 
       {/* The finished ad, upright like a phone story, with the logo's ring and spark. */}
       <div className="absolute top-[5cqw] left-[67cqw] aspect-[9/16] w-[22cqw] rotate-3 overflow-hidden rounded-[2.2cqw] border-[0.25cqw] border-[#7f0130] bg-[#94daff] text-[#7f0130]">
@@ -147,7 +147,7 @@ function OniricArt({ t }: ArtProps) {
           <path d="M18.5 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" />
         </svg>
         <div className="absolute inset-x-[1.8cqw] bottom-[2.2cqw]">
-          <p className="font-editorial text-[3.2cqw] leading-[0.95] font-bold">{t("oniric-studio.caption")}</p>
+          <p className="font-poster text-[3.2cqw] leading-[0.95] font-bold">{t("oniric-studio.caption")}</p>
           <p className="mt-[0.5cqw] text-[1.2cqw] opacity-85">{t("oniric-studio.business")}</p>
           <div className="mt-[1.2cqw] h-[0.4cqw] overflow-hidden rounded-full bg-[#7f0130]/30">
             <div className="animate-progress h-full origin-left rounded-full bg-[#7f0130]" />
@@ -221,7 +221,7 @@ function NoAioArt({ t, product }: ArtProps) {
       </div>
 
       <Image src={`/products/${product.dir}/logo.svg`} alt="" width={160} height={160} unoptimized className="animate-logo-float absolute top-[7cqw] left-[68cqw] size-[22cqw] rotate-6" />
-      <p className="font-editorial absolute right-[4cqw] bottom-[3.5cqw] text-[12cqw] leading-none font-bold text-[#F43F5E]">No AIO</p>
+      <p className="font-poster absolute right-[4cqw] bottom-[3.5cqw] text-[12cqw] leading-none font-bold text-[#F43F5E]">No AIO</p>
     </div>
   )
 }

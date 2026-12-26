@@ -11,7 +11,7 @@ export function ProductHighlights({ items, tone = "light", className }: { items:
         <div key={item.label} data-reveal className={cn("border-t pt-4", tone === "light" ? "border-[#0a0a0b]/15" : "border-white/20")}>
           <dt className="sr-only">{item.label}</dt>
           <dd>
-            <CountUp value={item.value} className="font-editorial block text-[clamp(48px,5vw,88px)] leading-none font-bold" />
+            <CountUp value={item.value} className="font-editorial block text-[length:calc(var(--editorial-scale,1)*clamp(48px,5vw,88px))] leading-none font-bold" />
             <span className={cn("mt-2 block text-[17px] leading-snug", tone === "light" ? "text-[#0a0a0b]/70" : "text-white/70")}>{item.label}</span>
           </dd>
         </div>

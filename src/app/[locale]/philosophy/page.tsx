@@ -32,7 +32,7 @@ export default function PhilosophyPage() {
 
   return (
     <main className="bg-white px-[calc(clamp(4px,1.5vw,16px)+24px)] pt-[clamp(32px,5vw,80px)] pb-[clamp(80px,10vw,160px)] text-[#0a0a0b]">
-      <h1 className="font-editorial font-bold text-[clamp(44px,6.4vw,112px)] leading-[0.98] tracking-normal">{t("title")}</h1>
+      <h1 className="font-editorial font-bold text-[length:calc(var(--editorial-scale,1)*clamp(44px,6.4vw,112px))] leading-[0.98] tracking-normal">{t("title")}</h1>
       <p className="mt-8 max-w-[52ch] text-[clamp(18px,1.5vw,22px)] leading-snug">{t("lead")}</p>
 
       {/* role="list": Safari drops list semantics from an ol without markers. */}
@@ -60,7 +60,7 @@ export default function PhilosophyPage() {
             <div className="grid gap-x-8 gap-y-6 md:grid-cols-12">
               <h2
                 data-reveal
-                className="font-editorial text-[clamp(34px,6.4vw,112px)] leading-none font-normal tracking-normal md:col-span-8"
+                className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(34px,6.4vw,112px))] leading-none font-normal tracking-normal md:col-span-8"
               >
                 {item.title}
               </h2>
@@ -78,7 +78,7 @@ export default function PhilosophyPage() {
       <p data-reveal className="mt-[clamp(80px,10vw,160px)]">
         <a
           href="mailto:info@oniric-labs.com"
-          className="font-editorial text-[clamp(28px,3vw,48px)] underline decoration-1 underline-offset-[0.15em] transition-opacity hover:opacity-55 active:opacity-55"
+          className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(28px,3vw,48px))] underline decoration-1 underline-offset-[0.15em] transition-opacity hover:opacity-55 active:opacity-55"
         >
           {t("cta")}
         </a>

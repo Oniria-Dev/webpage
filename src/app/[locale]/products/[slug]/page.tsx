@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: Props) {
       {/* Who it is for and what it solves, as two statements. */}
       <div className={`${gutter} grid gap-[clamp(32px,4vw,64px)] pt-[clamp(120px,14vw,220px)] md:grid-cols-2`}>
         {(["forWhom", "solves"] as const).map((key) => (
-          <p key={key} data-reveal className="font-editorial text-[clamp(24px,2.4vw,36px)] leading-[1.15]">
+          <p key={key} data-reveal className="font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(24px,2.4vw,36px))] leading-[1.15]">
             {t(`${item}.${key}`)}
           </p>
         ))}

@@ -53,7 +53,7 @@ function Piece({ product }: { product: Product }) {
             <ProductLogo product={product} className="size-[0.8em]" />
             {name}
           </h2>
-          <p data-reveal className="mt-6 max-w-[30ch] font-editorial text-[clamp(24px,2.4vw,36px)] leading-[1.15]">
+          <p data-reveal className="mt-6 max-w-[30ch] font-editorial text-[length:calc(var(--editorial-scale,1)*clamp(24px,2.4vw,36px))] leading-[1.15]">
             {t(`${item}.tagline`)}
           </p>
         </div>
