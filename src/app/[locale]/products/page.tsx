@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import { ProductRoom } from "../../../components/product-room";
 import { ProductLogo } from "../../../components/product/product-logo";
@@ -25,7 +26,8 @@ export async function generateMetadata({
   });
 }
 
-export default function ProductsPage() {
+export default function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Products");
 
   return (

@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import Image from "next/image";
 
@@ -29,7 +30,8 @@ export async function generateMetadata({
 
 // The manifesto: seven beliefs set large, each with its explanation beside it.
 // The first one opens on the boat it talks about.
-export default function PhilosophyPage() {
+export default function PhilosophyPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Philosophy");
   const items = t.raw("items") as Item[];
 

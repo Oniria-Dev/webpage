@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import Image from "next/image";
 
@@ -31,7 +32,8 @@ export async function generateMetadata({
 }
 
 // The header and mode toggle live in the layout; the header sits over the hero.
-export default function LandingPage() {
+export default function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("Home.Hero");
   const tp = useTranslations("Products");
   const home = useTranslations("Home");
