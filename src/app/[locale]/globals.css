@@ -65,12 +65,12 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+    --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
     --font-cli: var(--font-vt323), ui-monospace, monospace;
-    --font-editorial: var(--font-imbue), Georgia, serif;
+    --font-editorial: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
     /* The product posters keep their printed serif whatever the site's title face. */
     --font-poster: var(--font-imbue), Georgia, serif;
-    --font-grotesk: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+    --font-grotesk: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
     --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-label: var(--font-plex-mono), ui-monospace, monospace;
     --font-label: var(--font-plex-mono), ui-monospace, monospace;
@@ -249,4 +249,17 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Type option A: Geist titles in SemiBold with tight tracking, as the brand
+   manual sets. Outside any layer so they win over the per-element weight and
+   tracking utilities, which were set for the condensed serif. */
+:root {
+  --editorial-scale: 0.8;
+}
+.font-editorial {
+  letter-spacing: -0.04em;
+}
+.font-editorial.font-bold {
+  font-weight: 600;
 }
