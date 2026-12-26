@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 
 import { Cedula } from "@/src/components/cedula";
@@ -31,7 +32,8 @@ export async function generateMetadata({
 
 // The people behind Oniric, each with a red Cedula for their role and the work
 // they have shipped, so a client sees who builds and a recruiter sees each one.
-export default function PeoplePage() {
+export default function PeoplePage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("People");
 
   return (

@@ -1,7 +1,7 @@
 /// <reference types="react/canary" />
 import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import { ProductHighlights, type Highlight } from "../../../../components/product/product-highlights";
 import { ProductLinks } from "../../../../components/product/product-links";
@@ -11,11 +11,13 @@ import { FeatureGrid, type Feature } from "../../../../components/product/featur
 import { RevealOnScroll } from "../../../../components/reveal-on-scroll";
 import { Section, plain } from "../../../../components/section";
 import { products } from "../../../../lib/products";
-import { pageMetadata } from "../../../../lib/seo";
+import { pageMetadata, snippet } from "../../../../lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]";
+
+export const generateStaticParams = () => products.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -25,15 +27,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `/products/${slug}`,
-    title: t('name'),
-    description: t('tagline'),
+    title: `${t('name')}: ${t('category')}`,
+    description: snippet(t('description')),
   });
 }
 
 // The product as a room of its own: its poster full-bleed with its caption, then
 // who it is for and what it solves, then its features drawn from its own world.
 export default async function ProductPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 

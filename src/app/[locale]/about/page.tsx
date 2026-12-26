@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import Image, { StaticImageData } from "next/image";
 
@@ -86,7 +87,8 @@ function Plate({ image, item, source, span, sizes, className, imageClassName }: 
 // Between a section's intro and its content.
 const lead = "mb-[clamp(64px,8vw,128px)]";
 
-export default function AboutPage() {
+export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("About");
   const home = useTranslations("Home");
   const parts = t.raw("concept.parts") as Item[];

@@ -2,6 +2,7 @@ import "./globals.css"
 import type { Viewport } from "next";
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
+import {setRequestLocale} from 'next-intl/server';
 import {routing} from '../../i18n/routing';
 import { SiteHeader } from '@/src/components/layout/site-header';
 import Footer from '@/src/components/layout/footer';
@@ -53,12 +54,17 @@ export const viewport: Viewport = {
   ],
 };
 
+// With setRequestLocale here and in every page, the site is prerendered: without
+// it next-intl reads the request and each visit renders from scratch.
+export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
+
 export default async function LocaleLayout({children, params}: Props) {
   // Ensure that the incoming `locale` is valid
   const {locale} = await params;
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   return (
     <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontSerif.variable, fontGrotesk.variable, fontLabel.variable)} suppressHydrationWarning>
