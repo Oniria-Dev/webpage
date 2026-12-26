@@ -8,9 +8,16 @@ const nextConfig: NextConfig = {
 
   // Pages removed in the 2026 redesign; keeps indexed links from 404ing.
   async redirects() {
-    const removed = ['solutions', 'contact', 'education/:path*', 'process/:path*'].map((path) => ({
-      source: `/:locale(en|es)/${path}`,
-      destination: '/:locale',
+    // Each goes to the page that took over its content; Google treats a
+    // redirect to an unrelated page as a 404.
+    const removed = [
+      ['solutions', ''],
+      ['contact', ''],
+      ['education/:path*', ''],
+      ['process/:path*', '/about'],
+    ].map(([from, to]) => ({
+      source: `/:locale(en|es)/${from}`,
+      destination: `/:locale${to}`,
       permanent: true,
     }));
 

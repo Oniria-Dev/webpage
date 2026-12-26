@@ -7,6 +7,7 @@ import { RevealOnScroll } from "@/src/components/reveal-on-scroll";
 import { plain } from "@/src/components/section";
 import { Link } from "@/src/i18n/navigation";
 import { people, works } from "@/src/lib/people";
+import { pageMetadata } from "@/src/lib/seo";
 
 const gutter = "px-[calc(clamp(4px,1.5vw,16px)+24px)]";
 // Raw links, as in the footer: the site's one nod to the plain web.
@@ -20,10 +21,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "People.Metadata" });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/people",
     title: t("title"),
     description: t("description"),
-  };
+  });
 }
 
 // The people behind Oniric, each with a red Cedula for their role and the work

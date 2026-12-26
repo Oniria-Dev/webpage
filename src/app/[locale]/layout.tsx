@@ -1,5 +1,5 @@
 import "./globals.css"
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {routing} from '../../i18n/routing';
@@ -52,24 +52,6 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0A0A0B" },
   ],
 };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const isEs = locale === "es";
-  return {
-    alternates: {
-      canonical: `https://oniric-labs.com/${locale}`,
-      languages: {
-        en: "https://oniric-labs.com/en",
-        es: "https://oniric-labs.com/es",
-      },
-    },
-    openGraph: {
-      locale: isEs ? "es_EC" : "en_US",
-      alternateLocale: isEs ? ["en_US"] : ["es_EC"],
-    },
-  };
-}
 
 export default async function LocaleLayout({children, params}: Props) {
   // Ensure that the incoming `locale` is valid

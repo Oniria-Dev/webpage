@@ -11,6 +11,7 @@ import { FeatureGrid, type Feature } from "../../../../components/product/featur
 import { RevealOnScroll } from "../../../../components/reveal-on-scroll";
 import { Section, plain } from "../../../../components/section";
 import { products } from "../../../../lib/products";
+import { pageMetadata } from "../../../../lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -21,10 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!products.some((p) => p.slug === slug)) return {};
   const t = await getTranslations({ locale, namespace: `Products.items.${slug}` });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: `/products/${slug}`,
     title: t('name'),
     description: t('tagline'),
-  };
+  });
 }
 
 // The product as a room of its own: its poster full-bleed with its caption, then
