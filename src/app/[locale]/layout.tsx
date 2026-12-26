@@ -7,7 +7,7 @@ import { SiteHeader } from '@/src/components/layout/site-header';
 import Footer from '@/src/components/layout/footer';
 import { MachineView } from '@/src/components/layout/machine-view';
 import { ModeToggle } from '@/src/components/layout/mode-toggle';
-import { IBM_Plex_Mono, Imbue, Inter_Tight, VT323 } from "next/font/google"
+import { Geist, IBM_Plex_Mono, Imbue, Instrument_Serif, VT323 } from "next/font/google"
 import { ThemeProvider } from "../../components/theme-provider"
 import { cn } from "../../lib/utils";
 
@@ -18,20 +18,24 @@ const fontCli = VT323({
   variable: "--font-vt323",
 })
 
-// Condensed display serif with a real bold: 700 for titles, 400 for display
-// text. Variable on weight and optical size, so big sizes draw the display cut.
+// Condensed display serif, kept for the lettering printed on the product posters.
 const fontSerif = Imbue({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-imbue",
 })
 
-// The site's text face. Neutral tight grotesk standing in for the Teenage
-// Engineering bag lettering, whose actual face isn't public.
-const fontGrotesk = Inter_Tight({
+// The site's text face, from the brand manual (section 04).
+const fontGeist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-inter-tight",
+  variable: "--font-geist",
+})
+
+// Type option B: a light, regular-weight serif for big titles only.
+const fontTitle = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
 })
 
 // Catalogue labels on the products: inventory code, stack, category.
@@ -79,7 +83,7 @@ export default async function LocaleLayout({children, params}: Props) {
   }
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontSerif.variable, fontGrotesk.variable, fontLabel.variable)} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" className={cn("antialiased font-sans", fontCli.variable, fontSerif.variable, fontGeist.variable, fontLabel.variable, fontTitle.variable)} suppressHydrationWarning>
       <body>
         <ThemeProvider forcedTheme="light">
             <NextIntlClientProvider>

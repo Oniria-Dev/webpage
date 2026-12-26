@@ -65,12 +65,12 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+    --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
     --font-cli: var(--font-vt323), ui-monospace, monospace;
-    --font-editorial: var(--font-imbue), Georgia, serif;
+    --font-editorial: var(--font-instrument-serif), Georgia, serif;
     /* The product posters keep their printed serif whatever the site's title face. */
     --font-poster: var(--font-imbue), Georgia, serif;
-    --font-grotesk: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+    --font-grotesk: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
     --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-label: var(--font-plex-mono), ui-monospace, monospace;
     --font-label: var(--font-plex-mono), ui-monospace, monospace;
@@ -249,4 +249,16 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Type option B: the title serif has one weight, so titles stay regular instead
+   of a synthesised bold. Outside any layer so it wins over the weight utilities. */
+:root {
+  --editorial-scale: 0.95;
+}
+.font-editorial {
+  letter-spacing: -0.015em;
+}
+.font-editorial.font-bold {
+  font-weight: 400;
 }
