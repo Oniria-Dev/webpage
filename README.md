@@ -58,6 +58,11 @@ Reconnecting the repo in Vercel (project → Settings → Git) brings back PR pr
 
 **Environment variables:** none. The site is static content; the contact form and its n8n webhook were removed in the 2026 redesign.
 
+**Domains:** `www.oniric-labs.com` is the one indexed origin (`SITE_URL` in `src/lib/seo.ts`); the bare
+domain redirects to it. `oniriasolutions.com` and `www.oniriasolutions.com`, the company's old domain,
+must stay in the Vercel project as 308 redirects to `www.oniric-labs.com`, so old links and rankings
+carry over. Keep that domain registered, and don't touch its MX records: mail still uses them.
+
 **Rollback:** Vercel dashboard → Deployments → pick the last good one → Instant Rollback. No git
 revert needed.
 
